@@ -36,14 +36,15 @@ caedf8d8-efce,"""","(?i)[.,?!;]*début(?:des?|[.,?!;\s])+citations?[.,?!;\s]*",d
 cf5f2423-ad6e,),"(?i)[.,?!;\s]*ferm(e|es|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;]*",fermez la parenthèse ,) 
 03239c0b-eb86,#,(?i)(dièses?|hashtag)-?,dièse ,# 
 f5b91b4a-5aad,- ,"(?i)[.,?!;\s]*nouveaux?[\s-]+tir(?:ets?|ée?s?|er)[.,?!;:\s]*",nouveaux tiret,- 
-e4b20116-c9cb,-,"(?i)[.,?!;\s]*(traits?|très)\s+d'union[.,?!;\s]*",trait d'union,-
+e4b20116-c9cb,-,"(?i)[.,?!;\s]*(?:(?:traits?|très)\s+d'union|trade[\s-]+unions?)[.,?!;\s]*",trait d'union,-
 8e62aa31-1ef9, : ,"(?i)(?:^|[.,?!;\s]+)(deux|2)(\s*poin(ts|t|g|gs)|\.)[.,?!;\s]*",deux points, : 
 c41ef761-eec1, ; ,"(?i)[.,?!;\s]*points?[-\s]+virgules?[.,?!;\s]*",point virgule, ; 
 837c3634-31cb, ? ,"(?i)[.,?!;\s]*points?\s+d'interrogations?[.,?!;\s]*",mot point d'interrogation ,mot ? 
 aafac7ee-9e2e, ! ,"(?i)[.,?!;\s]*points?\s+d'exclamations?[.,?!;\s]*",mot point d'exclamation,mot ! 
 034e39ea-443e,. ,"(?i)[.,?!;\s]*points?\s+finals?[.,?!;\s]*",point final,. 
-b60760a1-eba9,... ,"(?i)[.,?!;\s]*(?:(?:trois|3)\s+(?:petits?\s+)?points|points?\s+de\s+suspensions?)[.,?!;\s]*",trois points,... 
-cf6dd67c-cc34,. ,"(?i)[.,?!;\s]*points?[.,?!;\s]*",mot point,mot. 
+b60760a1-eba9,... ,"(?i)[.,?!;\s]*(?:(?:trois|3)\s+petits?\s+points|points?\s+de\s+suspensions?)[.,?!;\s]*",trois petits points,... 
+5303b21e-9899,...,\s*:\s*\.\.\.,dit :...,dit...
+cf6dd67c-cc34,. ,"(?i)[.,?!;\s]*\bpoint\b[.,?!;\s]*",mot point,mot. 
 c5b833e4-f4a0,", ","(?i)[.,?!;\s]*(?:vie?rgul(es?|as?|in)|viandules?|viagnules?|viagules?)[.,?!;\s]*",motvirgule,"mot, "
 7e95b6bf-5b75,/,(?i)\s*slash\s*, slash ,/
 b8cf1d1d-1380,\n,"(?i)\s*(?:retours?\s+|all(?:er|ez)\s+)?[àa]\s+la\s+lignes?[.,?!;:\s]*", à la ligne ,\n
