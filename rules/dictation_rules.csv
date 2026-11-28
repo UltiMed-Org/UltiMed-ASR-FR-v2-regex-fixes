@@ -23,6 +23,7 @@ fdd0414a-548f,/j,\s*foi[es]\s+par\s+jours?,3 fois par jour,3/j
 a69c03fe-85bf,/h,\s*foi[es]\s+par\s+heures?,3 fois par heure,3/h
 e1dcc1e8-79fa,/mois,\s*foi[es]\s+par\s+mois?,3 fois par mois,3/mois
 cf7c658b-8cac,/an,\s*foi[es]\s+par\s+ans?,3 fois par ans,3/an
+4fa12e22-330d,1 $1,\b[Uu]ne?\s+(g|mg|µg|mL|UI|cp|l/min|m2|mmHg)\b,un g,1 g
 
 # === ponctuation ===
 
@@ -47,5 +48,5 @@ c5b833e4-f4a0,", ","(?i)[.,?!;\s]*(?:vie?rgul(es?|as?|in)|viandules?|viagnules?|
 7e95b6bf-5b75,/,(?i)\s*slash\s*, slash ,/
 b8cf1d1d-1380,\n,"(?i)\s*(?:retours?\s+|all(?:er|ez)\s+)?[àa]\s+la\s+lignes?[.,?!;:\s]*", à la ligne ,\n
 7516e9dc-ea5e,\n,"(?i)\s*(?:sautes?|sceau)\sune\slignes?[.,?!;:\s]*", saute une ligne ,\n
-a6f92682-8234,\n\n,"(?i)\s*(?:sauts?|sots?|sceau)\sde\slignes?[.,?!;:\s]*", saut de ligne ,\n\n
+a6f92682-8234,\n\n,"(?i)\s*(?:(?:sauts?|sots?|sceau)\sde|sous\sd['’]une)\slignes?[.,?!;:\s]*", saut de ligne ,\n\n
 3f1c9a2e-7b4d,"    $1","(?i)[ \t]*(?:nouvel\s+)?alig?n[ée]as?[ \t.,?!;:]*([^\w\n]*)","Nouvel alinéa - patrique","    - patrique"

@@ -38,6 +38,12 @@ EXTRA_CASES = {
         ("a saut de ligne : b", "a\n\nb"),
         ("a sots de lignes b", "a\n\nb"),
         ("a sauts de lignes. b", "a\n\nb"),
+        ("a sous d'une ligne b", "a\n\nb"),
+    ],
+    "4fa12e22-330d": [
+        ("Un mg le soir", "1 mg le soir"),
+        ("une UI, un µg", "1 UI, 1 µg"),
+        ("un gramme, un génie", "un gramme, un génie"),
     ],
     "c5b833e4-f4a0": [("a viagule b", "a, b")],
     "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b")],
