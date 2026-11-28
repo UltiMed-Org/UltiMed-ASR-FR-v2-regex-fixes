@@ -419,9 +419,23 @@ def test_venlafaxine_2026_11_23() -> None:
         ("le vent la nuit", "le vent la nuit"), ("avant la visite", "avant la visite"),
         ("l'avant-bras gauche", "l'avant-bras gauche"),
         ("sous portioxetine 10 mg", "sous vortioxetine 10 mg"),
-        ("sous ventlafaxine", "sous venlafaxine"), ("sous devant la vaccine", "sous venlafaxine"),
+        ("sous ventlafaxine", "sous venlafaxine"),
         ("sous ventrafaxine", "sous venlafaxine"),
         ("devant la porte", "devant la porte"),
+    ])
+
+
+def test_devant_venlafaxine_2026_11_28() -> None:
+    """The model glues "de ven" into "devant" (owner, 2026-11-28): every "devant la" form gives back
+    "de venlafaxine", the "avant la" forms still lose no word, and "devant la porte" stays."""
+    _check_committed("devant venlafaxine 2026-11-28", [
+        ("Prescription devant la faxine.", "Prescription de venlafaxine."),
+        ("sous devant la vaccine", "sous de venlafaxine"), ("arrêt devant-lafaxine", "arrêt de venlafaxine"),
+        ("dose devant la faccine 75 mg", "dose de venlafaxine 75 mg"), ("devant la facine", "de venlafaxine"),
+        ("Devant la faxcine", "De venlafaxine"),
+        ("sous avant la faxine", "sous venlafaxine"), ("sous avant-la faccine", "sous venlafaxine"),
+        ("Prescription de venlafaxine.", "Prescription de venlafaxine."),
+        ("devant la porte", "devant la porte"), ("devant la fenêtre", "devant la fenêtre"),
     ])
 
 

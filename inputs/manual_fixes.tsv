@@ -167,10 +167,19 @@ l'avant lafaxine	la venlafaxine
 l'avant la vaccine	la venlafaxine
 avant lafaxine	venlafaxine
 avant la vaccine	venlafaxine
+avant la faxine	venlafaxine
+avant la faccine	venlafaxine
 vent la faccine	venlafaxine
 volafacine	venlafaxine
 ventlafaxine	venlafaxine
-devant la vaccine	venlafaxine
+# 2026-11-28, owner: the model glues "de ven" into "devant": devant la faxine -> de venlafaxine ("Prescription devant la faxine.").
+# Each ending heard after "avant la" also gets a "devant la" row; "devant la porte" stays.
+devant la vaccine	de venlafaxine
+devant la faxine	de venlafaxine
+devant lafaxine	de venlafaxine
+devant la faccine	de venlafaxine
+devant la facine	de venlafaxine
+devant la faxcine	de venlafaxine
 ventrafaxine	venlafaxine
 # 2026-11-23, owner. Replacement follows the labels' spelling (vortioxetine, unaccented).
 portioxetine	vortioxetine
