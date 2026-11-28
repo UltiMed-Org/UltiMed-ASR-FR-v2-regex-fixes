@@ -10,9 +10,9 @@ fffca02a-719c,FC $2 bpm,"\b(pouls|fr[eé]quence\s+cardiaque)\s+(\d{2,3})\b","pou
 7b53afc1-8532,l/min,(?i)litres?\s+par\s+minute,litres par minute,l/min
 522b2905-e8c2,m2,mètre carré,mètre carré,m2
 96b15e4f-85b4,matin/midi/soir,\bmatin\s+midi\s+et\s+soir\b,matin midi et soir,matin/midi/soir
-ff66fe3b-ecd5,mg,\bmilligrammes?\b,un milligramme,un mg
+ff66fe3b-ecd5,mg,\bmilligrammes?\b,dix milligrammes,dix mg
 b4e76449-6dd1,mL,\bmillilitres?\b,dix millilitres,dix mL
-b6d56d1c-3c30,µg,\bmicrogrammes?\b,un microgramme,un µg
+b6d56d1c-3c30,µg,\bmicrogrammes?\b,dix microgrammes,dix µg
 30e55207-0914,mmHg,mm de mercure.,mm de mercure.,mmHg
 06d75c31-d1ec,SpO2 $1%,"\b(?:saturation|sat)\s+(\d{2,3})\b",saturation 98,SpO2 98%
 ed823169-bf6c,TA : $1/$2,"\b(?:tension|TA)\s+(\d{2,3})\s+(\d{2,3})\b",tension 120 80,TA : 120/80

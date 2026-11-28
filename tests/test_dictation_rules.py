@@ -85,6 +85,20 @@ def test_unique_ids() -> None:
     assert len(ids) == len(set(ids)), "duplicate ids"
 
 
+
+def test_rules_do_not_interfere() -> None:
+    """All rules applied in file order still give each rule's own example
+    (as apps run them): no rule undoes another one's work."""
+    rules = load_rules()
+    bad = []
+    for r in rules:
+        text = r["example_pre"]
+        for other in rules:
+            text = apply(other, text)
+        if text != r["example_post"].replace("\\n", "\n"):
+            bad.append((r["id"], r["example_pre"], text))
+    assert not bad, "\n".join(map(repr, bad))
+
 if __name__ == "__main__":
     test_examples()
     test_unique_ids()
