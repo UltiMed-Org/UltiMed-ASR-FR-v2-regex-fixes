@@ -34,7 +34,12 @@ def apply(rule: dict, text: str) -> str:
 EXTRA_CASES = {
     "b8cf1d1d-1380": [("a retour à la ligne : b", "a\nb")],
     "7516e9dc-ea5e": [("a saute une ligne: b", "a\nb")],
-    "a6f92682-8234": [("a saut de ligne : b", "a\n\nb")],
+    "a6f92682-8234": [
+        ("a saut de ligne : b", "a\n\nb"),
+        ("a sots de lignes b", "a\n\nb"),
+        ("a sauts de lignes. b", "a\n\nb"),
+    ],
+    "c5b833e4-f4a0": [("a viagule b", "a, b")],
     "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b")],
     "3f1c9a2e-7b4d": [("a nouvel alinéa : b", "a    b"), ("x alignéa. y", "x    y")],
 }
