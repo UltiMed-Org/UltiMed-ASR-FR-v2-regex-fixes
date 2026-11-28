@@ -1,7 +1,7 @@
 id,remplacement,regex,example_pre,example_post
 # === constante ===
 
-192c715c-d03c,$1 mg/kg/j,\b(\d+)\s?mg\s?par\s?kilo\s?par\s?jour\b,15 mg par kilo par jour,15 mg/kg/j
+192c715c-d03c,mg/kg/j,\b(?:mg|milligrammes?)\s?par\s?kilo\s?par\s?jour\b,15 mg par kilo par jour,15 mg/kg/j
 e429d902-bb6d,%,pourcent,50 pourcent,50 %
 f6dd007f-512d,bpm,(?i)battements?\s+par\s+minute,battements par minute,bpm
 bf5daddb-9f3c,cp,\bcomprim[eé]s?\b,2 comprimés,2 cp

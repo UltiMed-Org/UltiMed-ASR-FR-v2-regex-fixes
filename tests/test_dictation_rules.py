@@ -32,6 +32,10 @@ def apply(rule: dict, text: str) -> str:
 
 # Extra (input, expected) cases per rule id, beyond the CSV's own example.
 EXTRA_CASES = {
+    "192c715c-d03c": [
+        ("quinze milligrammes par kilo par jour", "quinze mg/kg/j"),
+        ("15 milligramme par kilo par jour", "15 mg/kg/j"),
+    ],
     "b8cf1d1d-1380": [("a retour à la ligne : b", "a\nb")],
     "7516e9dc-ea5e": [("a saute une ligne: b", "a\nb")],
     "a6f92682-8234": [
