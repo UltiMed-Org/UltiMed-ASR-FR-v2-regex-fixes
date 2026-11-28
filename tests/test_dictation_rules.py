@@ -32,6 +32,24 @@ def apply(rule: dict, text: str) -> str:
 
 # Extra (input, expected) cases per rule id, beyond the CSV's own example.
 EXTRA_CASES = {
+    "fffca02a-719c": [
+        ("pouls soixante-quinze régulier", "FC soixante-quinze bpm régulier"),
+        ("pouls soixante et onze", "FC soixante et onze bpm"),
+        ("pouls un peu filant", "pouls un peu filant"),
+    ],
+    "06d75c31-d1ec": [("saturation quatre-vingt-dix-huit", "SpO2 quatre-vingt-dix-huit%")],
+    "ed823169-bf6c": [
+        ("tension cent vingt quatre-vingts", "TA : cent vingt/quatre-vingts"),
+        ("tension cent trente quatre vingt", "TA : cent trente/quatre vingt"),
+        ("tension cent quarante quatre-vingt-dix", "TA : cent quarante/quatre-vingt-dix"),
+        ("tension douze huit", "tension douze huit"),
+    ],
+    "c2014990-6290": [
+        ("température trente-huit deux", "T° trente-huit,deux"),
+        ("température trente-huit virgule deux", "T° trente-huit,deux"),
+        ("température 38 virgule 2", "T° 38,2"),
+        ("température trente-sept", "température trente-sept"),
+    ],
     "192c715c-d03c": [
         ("quinze milligrammes par kilo par jour", "quinze mg/kg/j"),
         ("15 milligramme par kilo par jour", "15 mg/kg/j"),
