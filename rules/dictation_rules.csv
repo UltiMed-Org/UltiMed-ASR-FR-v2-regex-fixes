@@ -28,7 +28,7 @@ cf7c658b-8cac,/an,\s*foi[es]\s+par\s+ans?,3 fois par ans,3/an
 # === ponctuation ===
 
 9ed046ca-d586,"""","(?i)[.,?!;]*ouvr(ir|es?|ez|er|é|ée|és|ées|ais|ait)(?:les?|[.,?!;\s])+guill(em)?ets?[.,?!;\s]*",ouvrez les guillemets ,""""
-bdb72b0f-f2b0,"""","(?i)[.,?!;\s]*ferm(e|es|ez|er|é|ée|és|ées|ais|ait)(?:les?|[.,?!;\s])+guill(em)?ets?[.,?!;]*",fermez les guillemets ,""" "
+bdb72b0f-f2b0,"""","(?i)[.,?!;\s]*(?:ferm(e|es|ez|er|é|ée|és|ées|ais|ait)|ferr(?:é|e|ez|er))(?:les?|[.,?!;\s])+guill(em)?ets?[.,?!;]*",fermez les guillemets ,""" "
 caedf8d8-efce,"""","(?i)[.,?!;]*début(?:des?|[.,?!;\s])+citations?[.,?!;\s]*",début des citations ,""""
 4ceb9108-c850,"""","(?i)[.,?!;\s]*fin(?:des?|[.,?!;\s])+citations?",fin des citations,""""
 09e14bb1-6500, (,"(?i)[.,?!;\s]+ouvr(ir|es?|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;\s]*",mot ouvrez la parenthèse ,mot (
@@ -36,11 +36,12 @@ caedf8d8-efce,"""","(?i)[.,?!;]*début(?:des?|[.,?!;\s])+citations?[.,?!;\s]*",d
 cf5f2423-ad6e,),"(?i)[.,?!;\s]*ferm(e|es|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;]*",fermez la parenthèse ,) 
 03239c0b-eb86,#,(?i)(dièses?|hashtag)-?,dièse ,# 
 f5b91b4a-5aad,- ,"(?i)[.,?!;\s]*nouveaux?[\s-]+tir(?:ets?|ée?s?|er)[.,?!;:\s]*",nouveaux tiret,- 
-e4b20116-c9cb,-,"(?i)[.,?!;\s]*(?:(?:traits?|très)\s+d'union|trade[\s-]+unions?)[.,?!;\s]*",trait d'union,-
+e4b20116-c9cb,-,"(?i)[.,?!;\s]*(?:(?:traits?|très)\s+(?:d['’])?union|trade[\s-]+unions?)[.,?!;\s]*",trait d'union,-
+837c3634-31cb, ? ,"(?i)[.,?!;\s]*points?\s+d'interrogations?[.,?!;\s]*",mot point d'interrogation ,mot ? 
+aed2fe98-5b8d, !!! ,"(?i)[.,?!;\s]*\b(?:trois|3)\s+points?\s+d['’]exclamations?[.,?!;\s]*",mot trois points d'exclamation,mot !!! 
+aafac7ee-9e2e, ! ,"(?i)[.,?!;\s]*points?\s+d'exclamations?[.,?!;\s]*",mot point d'exclamation,mot ! 
 8e62aa31-1ef9, : ,"(?i)(?:^|[.,?!;\s]+)(deux|2)(\s*poin(ts|t|g|gs)|\.)[.,?!;\s]*",deux points, : 
 c41ef761-eec1, ; ,"(?i)[.,?!;\s]*points?[-\s]+virgules?[.,?!;\s]*",point virgule, ; 
-837c3634-31cb, ? ,"(?i)[.,?!;\s]*points?\s+d'interrogations?[.,?!;\s]*",mot point d'interrogation ,mot ? 
-aafac7ee-9e2e, ! ,"(?i)[.,?!;\s]*points?\s+d'exclamations?[.,?!;\s]*",mot point d'exclamation,mot ! 
 034e39ea-443e,. ,"(?i)[.,?!;\s]*points?\s+finals?[.,?!;\s]*",point final,. 
 b60760a1-eba9,... ,"(?i)[.,?!;\s]*(?:(?:trois|3)\s+petits?\s+points|points?\s+de\s+suspensions?)[.,?!;\s]*",trois petits points,... 
 5303b21e-9899,...,\s*:\s*\.\.\.,dit :...,dit...

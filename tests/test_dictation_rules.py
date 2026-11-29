@@ -70,8 +70,21 @@ EXTRA_CASES = {
     "b60760a1-eba9": [("a trois points de suture", "a trois points de suture")],
     "5303b21e-9899": [("il dit : ... ", "il dit... "), ("a:...b", "a...b")],
     "cf6dd67c-cc34": [("la pointe du coeur", "la pointe du coeur"), ("trois points de suture", "trois points de suture"), ("a point. b", "a. b")],
-    "e4b20116-c9cb": [("anti trade union inflammatoire", "anti-inflammatoire")],
+    "e4b20116-c9cb": [
+        ("anti trade union inflammatoire", "anti-inflammatoire"),
+        ("anti très union inflammatoire", "anti-inflammatoire"),
+        ("anti trait d’union inflammatoire", "anti-inflammatoire"),
+    ],
+    "bdb72b0f-f2b0": [
+        ("j'ai mal ferré les guillemets depuis", "j'ai mal\" depuis"),
+        ("j'ai mal fermer les guillemets depuis", "j'ai mal\" depuis"),
+    ],
     "c5b833e4-f4a0": [("a viagule b", "a, b")],
+    "aed2fe98-5b8d": [
+        ("Attention trois points d'exclamation", "Attention !!! "),
+        ("Attention 3 points d’exclamation.", "Attention !!! "),
+        ("on compte 13 points d'exclamation", "on compte 13 points d'exclamation"),
+    ],
     "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b")],
     "3f1c9a2e-7b4d": [("a nouvel alinéa : b", "a    b"), ("x alignéa. y", "x    y")],
 }
@@ -121,9 +134,32 @@ def test_rules_do_not_interfere() -> None:
             bad.append((r["id"], r["example_pre"], text))
     assert not bad, "\n".join(map(repr, bad))
 
+# Whole sentences through all the rules in file order, for rules that
+# compete for the same words ("deux points" is also the colon command).
+IN_ORDER_CASES = [
+    ("Attention deux points d'exclamation", "Attention deux ! "),
+    ("Vraiment deux points d'interrogation", "Vraiment deux ? "),
+    ("Attention trois points d'exclamation", "Attention !!! "),
+    ("Traitement deux points paracétamol", "Traitement : paracétamol"),
+]
+
+
+def test_in_order_cases() -> None:
+    rules = load_rules()
+    bad = []
+    for pre, post in IN_ORDER_CASES:
+        text = pre
+        for rule in rules:
+            text = apply(rule, text)
+        if text != post:
+            bad.append((pre, post, text))
+    assert not bad, "\n".join(map(repr, bad))
+
+
 if __name__ == "__main__":
     test_examples()
     test_unique_ids()
     test_no_uppercase_escape()
+    test_in_order_cases()
     test_extra_cases()
     print(f"{len(load_rules())} dictation rules ok")
