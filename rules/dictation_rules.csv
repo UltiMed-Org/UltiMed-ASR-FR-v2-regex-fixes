@@ -5,7 +5,7 @@ id,remplacement,regex,example_pre,example_post
 e429d902-bb6d,%,pourcent,50 pourcent,50 %
 f6dd007f-512d,bpm,(?i)battements?\s+par\s+minute,battements par minute,bpm
 bf5daddb-9f3c,cp,\bcomprim[eé]s?\b,2 comprimés,2 cp
-fffca02a-719c,FC $2 bpm,"\b(pouls|fr[eé]quence\s+cardiaque)\s+(\d{2,3}|(?:(?:(?:deux|trois)[\s-]+)?cents?(?:[\s-]+(?:(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:vingt|trente|quarante|cinquante|soixante)(?:[\s-]+et[\s-]+(?:un|onze)|[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|quatre[\s-]+vingts?(?:[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:vingt|trente|quarante|cinquante|soixante)(?:[\s-]+et[\s-]+(?:un|onze)|[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|quatre[\s-]+vingts?(?:[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?)))\b",pouls 75,FC 75 bpm
+fffca02a-719c,FC $2 bpm,"\b(pou(?:ls?|x)?|fr[eé]quence\s+cardiaque)\s+(\d{2,3}|(?:(?:(?:deux|trois)[\s-]+)?cents?(?:[\s-]+(?:(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:vingt|trente|quarante|cinquante|soixante)(?:[\s-]+et[\s-]+(?:un|onze)|[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|quatre[\s-]+vingts?(?:[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:vingt|trente|quarante|cinquante|soixante)(?:[\s-]+et[\s-]+(?:un|onze)|[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?|quatre[\s-]+vingts?(?:[\s-]+(?:(?:dix(?:[\s-]+(?:sept|huit|neuf))?|onze|douze|treize|quatorze|quinze|seize)|(?:un|deux|trois|quatre|cinq|six|sept|huit|neuf)))?)))\b",pouls 75,FC 75 bpm
 72602f70-9bb6,g,\bgrammes?\b,cinq grammes,cinq g
 7b53afc1-8532,l/min,(?i)litres?\s+par\s+minute,litres par minute,l/min
 522b2905-e8c2,m2,mètre carré,mètre carré,m2
@@ -32,10 +32,10 @@ bdb72b0f-f2b0,"""","(?i)[.,?!;\s]*(?:ferm(e|es|ez|er|é|ée|és|ées|ais|ait)|fe
 caedf8d8-efce,"""","(?i)[.,?!;]*début(?:des?|[.,?!;\s])+citations?[.,?!;\s]*",début des citations ,""""
 4ceb9108-c850,"""","(?i)[.,?!;\s]*fin(?:des?|[.,?!;\s])+citations?",fin des citations,""""
 09e14bb1-6500, (,"(?i)[.,?!;\s]+ouvr(ir|es?|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;\s]*",mot ouvrez la parenthèse ,mot (
-80602648-e022,(,"(?i)^ouvr(ir|es?|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;\s]*",ouvrez la parenthèse ,(
+80602648-e022,(,"(?i)^ouvr?(ir|es?|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;\s]*",ouvrez la parenthèse ,(
 cf5f2423-ad6e,),"(?i)[.,?!;\s]*ferm(e|es|ez|er|é|ée|és|ées|ais|ait)(?:la|les||[.,?!;\s])+parenthèses?[.,?!;]*",fermez la parenthèse ,) 
 03239c0b-eb86,#,(?i)(dièses?|hashtag)-?,dièse ,# 
-f5b91b4a-5aad,- ,"(?i)[.,?!;\s]*nouveaux?[\s-]+tir(?:ets?|ée?s?|er)[.,?!;:\s]*",nouveaux tiret,- 
+f5b91b4a-5aad,- ,"(?i)[.,?!;\s]*nouveaux?[\s-]+tir(?:ets?|ée?s?|er|ai[st]?)[.,?!;:\s]*",nouveaux tiret,- 
 e4b20116-c9cb,-,"(?i)[.,?!;\s]*(?:(?:traits?|très)\s+(?:d['’])?union|trade[\s-]+unions?)[.,?!;\s]*",trait d'union,-
 837c3634-31cb, ? ,"(?i)[.,?!;\s]*points?\s+d'interrogations?[.,?!;\s]*",mot point d'interrogation ,mot ? 
 aed2fe98-5b8d, !!! ,"(?i)[.,?!;\s]*\b(?:trois|3)\s+points?\s+d['’]exclamations?[.,?!;\s]*",mot trois points d'exclamation,mot !!! 
@@ -49,6 +49,6 @@ cf6dd67c-cc34,. ,"(?i)[.,?!;\s]*\bpoint\b[.,?!;\s]*",mot point,mot.
 c5b833e4-f4a0,", ","(?i)[.,?!;\s]*(?:vie?rgul(es?|as?|in)|viandules?|viagnules?|viagules?)[.,?!;\s]*",motvirgule,"mot, "
 7e95b6bf-5b75,/,(?i)\s*slash\s*, slash ,/
 b8cf1d1d-1380,\n,"(?i)\s*(?:retours?\s+|all(?:er|ez)\s+)?[àa]\s+la\s+lignes?[.,?!;:\s]*", à la ligne ,\n
-7516e9dc-ea5e,\n,"(?i)\s*(?:sautes?|sceau)\sune\slignes?[.,?!;:\s]*", saute une ligne ,\n
+7516e9dc-ea5e,\n,"(?i)\s*(?:(?:sautes?|sceau)\sune|sous\sdu)\slignes?[.,?!;:\s]*", saute une ligne ,\n
 a6f92682-8234,\n\n,"(?i)\s*(?:(?:sauts?|sots?|sceau)\sde|sous\sd['’]une)\slignes?[.,?!;:\s]*", saut de ligne ,\n\n
 3f1c9a2e-7b4d,"    $1","(?i)[ \t]*(?:nouvel\s+)?alig?n[ée]as?[ \t.,?!;:]*([^\w\n]*)","Nouvel alinéa - patrique","    - patrique"

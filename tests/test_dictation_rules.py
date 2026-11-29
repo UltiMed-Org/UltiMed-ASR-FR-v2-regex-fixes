@@ -36,6 +36,11 @@ EXTRA_CASES = {
         ("pouls soixante-quinze régulier", "FC soixante-quinze bpm régulier"),
         ("pouls soixante et onze", "FC soixante et onze bpm"),
         ("pouls un peu filant", "pouls un peu filant"),
+        # pou, poux, poul: mishearings of pouls before a number
+        ("pou soixante-quinze", "FC soixante-quinze bpm"),
+        ("poux 80 régulier", "FC 80 bpm régulier"),
+        ("poul 75", "FC 75 bpm"),
+        ("des poux chez l'enfant", "des poux chez l'enfant"),
     ],
     "06d75c31-d1ec": [("saturation quatre-vingt-dix-huit", "SpO2 quatre-vingt-dix-huit%")],
     "ed823169-bf6c": [
@@ -55,7 +60,7 @@ EXTRA_CASES = {
         ("15 milligramme par kilo par jour", "15 mg/kg/j"),
     ],
     "b8cf1d1d-1380": [("a retour à la ligne : b", "a\nb")],
-    "7516e9dc-ea5e": [("a saute une ligne: b", "a\nb")],
+    "7516e9dc-ea5e": [("a saute une ligne: b", "a\nb"), ("a sous du ligne b", "a\nb")],
     "a6f92682-8234": [
         ("a saut de ligne : b", "a\n\nb"),
         ("a sots de lignes b", "a\n\nb"),
@@ -85,7 +90,8 @@ EXTRA_CASES = {
         ("Attention 3 points d’exclamation.", "Attention !!! "),
         ("on compte 13 points d'exclamation", "on compte 13 points d'exclamation"),
     ],
-    "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b")],
+    "80602648-e022": [("ouvait la parenthèse", "("), ("Ouvez la parenthèse", "(")],
+    "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b"), ("a nouveau tirai b", "a- b")],
     "3f1c9a2e-7b4d": [("a nouvel alinéa : b", "a    b"), ("x alignéa. y", "x    y")],
 }
 
