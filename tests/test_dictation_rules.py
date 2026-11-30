@@ -168,6 +168,18 @@ IN_ORDER_CASES = [
     ("prend une fois par semaine", "prend 1/sem"),
     ("une fois par hasard", "une fois par hasard"),
     ("paracétamol 3 fois par jour", "paracétamol 3/j"),
+    # "X sur Y" between two numbers becomes "X/Y"; only the separator changes.
+    ("EVA cinq sur dix", "EVA cinq/dix"),
+    ("MMSE vingt-cinq sur trente", "MMSE vingt-cinq/trente"),
+    ("Glasgow 15 sur 15", "Glasgow 15/15"),
+    ("EVA 7,5 sur 10", "EVA 7,5/10"),
+    ("Cinq sur dix au repos", "Cinq/dix au repos"),
+    ("allongé deux jours sur trois", "allongé deux jours sur trois"),
+    ("pose deux sur la table", "pose deux sur la table"),
+    # Days after surgery or admission: "J 5" -> "J5" (digits only, capital J).
+    ("ablation des fils à J 10", "ablation des fils à J10"),
+    ("revu à J 0 et J 7", "revu à J0 et J7"),
+    ("3/j 5 jours", "3/j 5 jours"),
     # No number before "heure": untouched.
     ("revu tout à l'heure", "revu tout à l'heure"),
     ("réveil de bonne heure", "réveil de bonne heure"),
