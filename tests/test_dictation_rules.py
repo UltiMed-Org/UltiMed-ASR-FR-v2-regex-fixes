@@ -147,6 +147,10 @@ IN_ORDER_CASES = [
     ("Vraiment deux points d'interrogation", "Vraiment deux ? "),
     ("Attention trois points d'exclamation", "Attention !!! "),
     ("Traitement deux points paracétamol", "Traitement : paracétamol"),
+    # A colon the model already wrote next to "deux points" is absorbed, not doubled.
+    ("Examen : deux points normal", "Examen : normal"),
+    ("Examen deux points : normal", "Examen : normal"),
+    ("Examen: deux points normal", "Examen : normal"),
 ]
 
 

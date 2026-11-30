@@ -40,7 +40,7 @@ e4b20116-c9cb,-,"(?i)[.,?!;\s]*(?:(?:traits?|très)\s+(?:d['’])?union|trade[\s
 837c3634-31cb, ? ,"(?i)[.,?!;\s]*points?\s+d'interrogations?[.,?!;\s]*",mot point d'interrogation ,mot ? 
 aed2fe98-5b8d, !!! ,"(?i)[.,?!;\s]*\b(?:trois|3)\s+points?\s+d['’]exclamations?[.,?!;\s]*",mot trois points d'exclamation,mot !!! 
 aafac7ee-9e2e, ! ,"(?i)[.,?!;\s]*points?\s+d'exclamations?[.,?!;\s]*",mot point d'exclamation,mot ! 
-8e62aa31-1ef9, : ,"(?i)(?:^|[.,?!;\s]+)(deux|2)(\s*poin(ts|t|g|gs)|\.)[.,?!;\s]*",deux points, : 
+8e62aa31-1ef9, : ,"(?i)(?:^|[.,?!;:\s]+)(deux|2)(\s*poin(ts|t|g|gs)|\.)[.,?!;:\s]*",deux points, : 
 c41ef761-eec1, ; ,"(?i)[.,?!;\s]*points?[-\s]+virgules?[.,?!;\s]*",point virgule, ; 
 034e39ea-443e,. ,"(?i)[.,?!;\s]*points?\s+finals?[.,?!;\s]*",point final,. 
 b60760a1-eba9,... ,"(?i)[.,?!;\s]*(?:(?:trois|3)\s+petits?\s+points|points?\s+de\s+suspensions?)[.,?!;\s]*",trois petits points,... 
