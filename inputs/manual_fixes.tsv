@@ -187,3 +187,13 @@ portioxetine	vortioxetine
 pas de tout	pas de toux
 auquain	aucun
 auqua	aucun
+# 2026-11-30, owner (heard in Plumed dictations): tachyphémie, and the acronyms of the
+# Paris fire brigade (BSPP), the Paris naval fire brigade (BSPM) and the ER (SAU) in capitals.
+tachyphénie	tachyphémie
+tachyphénies	tachyphémies
+bspp	BSPP
+b s p p	BSPP
+bspm	BSPM
+b s p m	BSPM
+sau	SAU
+s a u	SAU
