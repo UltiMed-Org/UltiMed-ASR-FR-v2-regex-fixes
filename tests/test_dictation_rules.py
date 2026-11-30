@@ -127,12 +127,21 @@ def test_unique_ids() -> None:
 
 
 
+# Rules writing a temporary form that a later rule undoes on purpose, so their
+# own example never survives the whole list: "à la ligne de base" becomes
+# "à la-ligne de base" to hide it from the line break rule, then goes back.
+# IN_ORDER_CASES checks them instead.
+TEMPORARY_FORM_RULES = {"7b0cbb3c-9ef7"}
+
+
 def test_rules_do_not_interfere() -> None:
     """All rules applied in file order still give each rule's own example
     (as apps run them): no rule undoes another one's work."""
     rules = load_rules()
     bad = []
     for r in rules:
+        if r["id"] in TEMPORARY_FORM_RULES:
+            continue
         text = r["example_pre"]
         for other in rules:
             text = apply(other, text)
@@ -187,6 +196,22 @@ IN_ORDER_CASES = [
     ("à l'heure actuelle", "à l'heure actuelle"),
     ("toutes les heures", "toutes les heures"),
     ("des heures par jour", "des heures par jour"),
+    # Per month after a number or hours.
+    ("crises 3 par mois", "crises 3/mois"),
+    ("migraines 2 heures par mois", "migraines 2 h/mois"),
+    ("dort 1h par mois", "dort 1h/mois"),
+    ("le premier par mois", "le premier par mois"),
+    # "à la ligne" before "isoélectrique" or "de base" is a line, not a line break.
+    ("retour à la ligne de base", "retour à la ligne de base"),
+    ("sus-décalage par rapport à la ligne isoélectrique", "sus-décalage par rapport à la ligne isoélectrique"),
+    ("Retour à la ligne iso-électrique", "Retour à la ligne iso-électrique"),
+    ("texte à la ligne suite", "texte\nsuite"),
+    # A lone "Di" is "Dit"; DiGeorge is written in one word by manual_fix_rules first.
+    ("Di venir de Paris", "Dit venir de Paris"),
+    ("syndrome de DiGeorge", "syndrome de DiGeorge"),
+    ("auto- ou hétéroagressivité", "auto ou hétéroagressivité"),
+    ("Auto- et hétéro-agressif", "Auto et hétéro-agressif"),
+    ("auto-agressif", "auto-agressif"),
 ]
 
 

@@ -31,6 +31,7 @@ b5abebfa-c3ae, 1 h, +une\s+heures?\b,pendant une heure,pendant 1 h
 07a43cb3-158f,$1/nuit,(\dh|\bh)\s+par\s+nuits?\b,1 h par nuit,1 h/nuit
 94372240-cc79,$1/j,(\dh|\bh)\s+par\s+jours?\b,2 h par jour,2 h/j
 4e654431-a687,$1/sem,(\dh|\bh)\s+par\s+semaines?\b,3 h par semaine,3 h/sem
+17edfeef-29b4,$1/mois,(\dh?|\bh)\s+par\s+mois\b,3 par mois,3/mois
 012235aa-ccc5,$1/$2,(?i)\b(\d+|z[eé]ro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\s+sur\s+(\d+|z[eé]ro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\b,EVA 5 sur 10,EVA 5/10
 dd75543f-5838,J$1,\bJ\s+(\d+)\b,J 5,J5
 4fa12e22-330d,1 $1,\b[Uu]ne?\s+(g|mg|µg|mL|UI|cp|l/min|m2|mmHg)\b,un g,1 g
@@ -58,7 +59,14 @@ b60760a1-eba9,... ,"(?i)[.,?!;\s]*(?:(?:trois|3)\s+petits?\s+points|points?\s+de
 cf6dd67c-cc34,. ,"(?i)[.,?!;\s]*\bpoint\b[.,?!;\s]*",mot point,mot. 
 c5b833e4-f4a0,", ","(?i)[.,?!;\s]*(?:vie?rgul(es?|as?|in)|viandules?|viagnules?|viagules?)[.,?!;\s]*",motvirgule,"mot, "
 7e95b6bf-5b75,/,(?i)\s*slash\s*, slash ,/
+7b0cbb3c-9ef7,$1-$2,(?i)\b([àa]\s+la)\s+(lignes?\s+(?:iso[\s-]?[ée]lectriques?|de\s+base))\b,à la ligne de base,à la-ligne de base
 b8cf1d1d-1380,\n,"(?i)\s*(?:retours?\s+|all(?:er|ez)\s+)?[àa]\s+la\s+lignes?[.,?!;:\s]*", à la ligne ,\n
 7516e9dc-ea5e,\n,"(?i)\s*(?:(?:sautes?|sceau)\sune|sous\sdu)\slignes?[.,?!;:\s]*", saute une ligne ,\n
 a6f92682-8234,\n\n,"(?i)\s*(?:(?:sauts?|sots?|sceau)\sde|sous\sd['’]une)\slignes?[.,?!;:\s]*", saut de ligne ,\n\n
+1ec00d16-c3f7,$1 $2,(?i)\b([àa]\s+la)-(lignes?\s+(?:iso[\s-]?[ée]lectriques?|de\s+base))\b,à la-ligne de base,à la ligne de base
 3f1c9a2e-7b4d,"    $1","(?i)[ \t]*(?:nouvel\s+)?alig?n[ée]as?[ \t.,?!;:]*([^\w\n]*)","Nouvel alinéa - patrique","    - patrique"
+
+# === mots ===
+
+407af55e-f4ec,Dit$1,\bDi(\s),Di venir de Paris,Dit venir de Paris
+129c4e31-cc11,$1$2,(?i)\b(auto)-(\s),auto- ou hétéroagressivité,auto ou hétéroagressivité
