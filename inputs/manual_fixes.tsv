@@ -197,3 +197,6 @@ bspm	BSPM
 b s p m	BSPM
 sau	SAU
 s a u	SAU
+# 2026-11-30, owner (heard in a Plumed dictation): the model drops the final e of coq-à-l'âne.
+coq-à-l'ân	coq-à-l'âne
+coq à l'ân	coq-à-l'âne
