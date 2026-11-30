@@ -200,3 +200,14 @@ s a u	SAU
 # 2026-11-30, owner (heard in a Plumed dictation): the model drops the final e of coq-à-l'âne.
 coq-à-l'ân	coq-à-l'âne
 coq à l'ân	coq-à-l'âne
+# 2026-11-30, owner (heard in a Plumed dictation): Prader-Willi with its final i and capital W,
+# and DiGeorge in one word, so that the dictation rule turning a lone Di into Dit leaves it alone.
+prader-willy	Prader-Willi
+prader willy	Prader-Willi
+praderwilly	Prader-Willi
+prader-willi	Prader-Willi
+prader willi	Prader-Willi
+di george	DiGeorge
+di georges	DiGeorge
+di-george	DiGeorge
+di-georges	DiGeorge
