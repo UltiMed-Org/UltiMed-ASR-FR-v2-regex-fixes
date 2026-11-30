@@ -151,6 +151,27 @@ IN_ORDER_CASES = [
     ("Examen : deux points normal", "Examen : normal"),
     ("Examen deux points : normal", "Examen : normal"),
     ("Examen: deux points normal", "Examen : normal"),
+    # Hours after a number become "h", per night/day/week becomes /nuit, /j, /sem.
+    ("dort une heure par nuit", "dort 1 h/nuit"),
+    ("Une heure après la prise", "1 h après la prise"),
+    ("sommeil de six heures par nuit", "sommeil de six h/nuit"),
+    ("marche deux heures par jour", "marche deux h/j"),
+    ("sport 3 heures par semaine", "sport 3 h/sem"),
+    ("dort 1h par nuit", "dort 1h/nuit"),
+    ("surveillance vingt-quatre heures sur vingt-quatre", "surveillance vingt-quatre h sur vingt-quatre"),
+    ("à dix-huit heures", "à dix-huit h"),
+    ("pendant 1,5 heure", "pendant 1,5 h"),
+    ("se lève 3 fois par nuit", "se lève 3x/nuit"),
+    ("se lève trois fois par nuit", "se lève trois x/nuit"),
+    ("se lève une fois par nuit", "se lève 1x/nuit"),
+    ("paracétamol 3 fois par jour", "paracétamol 3/j"),
+    # No number before "heure": untouched.
+    ("revu tout à l'heure", "revu tout à l'heure"),
+    ("réveil de bonne heure", "réveil de bonne heure"),
+    ("pendant plus d'une heure", "pendant plus d'une heure"),
+    ("à l'heure actuelle", "à l'heure actuelle"),
+    ("toutes les heures", "toutes les heures"),
+    ("des heures par jour", "des heures par jour"),
 ]
 
 
