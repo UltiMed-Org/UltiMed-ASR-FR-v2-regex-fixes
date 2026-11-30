@@ -23,15 +23,14 @@ fdd0414a-548f,/j,\s*foi[es]\s+par\s+jours?,3 fois par jour,3/j
 a69c03fe-85bf,/h,\s*foi[es]\s+par\s+heures?,3 fois par heure,3/h
 e1dcc1e8-79fa,/mois,\s*foi[es]\s+par\s+mois?,3 fois par mois,3/mois
 cf7c658b-8cac,/an,\s*foi[es]\s+par\s+ans?,3 fois par ans,3/an
+e3b89b49-34e7,/nuit,\s*foi[es]\s+par\s+nuits?,3 fois par nuit,3/nuit
+db9b3b30-a7b1,1/$1,\b[Uu]ne/(j|nuit|sem|h|mois|an)\b,une/j,1/j
 70c421f0-ac75,$1 h,"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cents?)\s+heures?\b",deux heures,deux h
 b5abebfa-c3ae, 1 h, +une\s+heures?\b,pendant une heure,pendant 1 h
 753e3936-f28d,1 h,^[Uu]ne\s+heures?\b,une heure,1 h
 07a43cb3-158f,$1/nuit,(\dh|\bh)\s+par\s+nuits?\b,1 h par nuit,1 h/nuit
 94372240-cc79,$1/j,(\dh|\bh)\s+par\s+jours?\b,2 h par jour,2 h/j
 4e654431-a687,$1/sem,(\dh|\bh)\s+par\s+semaines?\b,3 h par semaine,3 h/sem
-a2e29a39-69d1,1x/nuit,\b[Uu]ne\s+foi[es]\s+par\s+nuits?\b,une fois par nuit,1x/nuit
-4824e092-c5c0,$1 x/nuit,\b(deux|trois|quatre|cinq|six|sept|huit|neuf|dix)\s+foi[es]\s+par\s+nuits?\b,trois fois par nuit,trois x/nuit
-3c672b09-7589,x/nuit,\s*foi[es]\s+par\s+nuits?\b,3 fois par nuit,3x/nuit
 4fa12e22-330d,1 $1,\b[Uu]ne?\s+(g|mg|µg|mL|UI|cp|l/min|m2|mmHg)\b,un g,1 g
 
 # === ponctuation ===
