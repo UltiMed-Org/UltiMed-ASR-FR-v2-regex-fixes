@@ -112,6 +112,24 @@ EXTRA_CASES = {
         ("beaucoup de points communs", "beaucoup de points communs"),
         ("De points RAS", "De points RAS"),  # no word before it
     ],
+    # A dictated "point" is a period, but not the noun: after an article or a preposition,
+    # or before a word that completes it. Exclusions mined on medical texts and web text.
+    "cf6dd67c-cc34": [
+        ("Apyrétique point Le patient va bien", "Apyrétique. Le patient va bien"),
+        ("point", ". "),
+        ("TA 12/8 point Suite", "TA 12/8. Suite"),
+        ("Examen normal, point. Le patient", "Examen normal. Le patient"),
+        ("pas de point d'appel infectieux", "pas de point d'appel infectieux"),
+        ("point de côté droit", "point de côté droit"),
+        ("mise au point du traitement", "mise au point du traitement"),
+        ("le point de vue du patient", "le point de vue du patient"),
+        ("à quel point il souffre", "à quel point il souffre"),
+        ("coup de point au visage", "coup de point au visage"),
+        ("un point noir", "un point noir"),
+        ("sur ce point", "sur ce point"),
+        ("point par point", "point par point"),
+        ("Fermeture par point séparé", "Fermeture par point séparé"),
+    ],
 }
 
 
