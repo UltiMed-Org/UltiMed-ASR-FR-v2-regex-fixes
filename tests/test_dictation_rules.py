@@ -93,6 +93,25 @@ EXTRA_CASES = {
     "80602648-e022": [("ouvait la parenthèse", "("), ("Ouvez la parenthèse", "(")],
     "f5b91b4a-5aad": [("a nouveau-tiret : b", "a- b"), ("a nouveaux tirets. b", "a- b"), ("a nouveau tirai b", "a- b")],
     "3f1c9a2e-7b4d": [("a nouvel alinéa : b", "a    b"), ("x alignéa. y", "x    y")],
+    # "de points" heard instead of "deux points" (UltiMed v1/v2): only after a word that
+    # cannot be followed by a real "de points" quantity, and not before a word that
+    # makes it one. Exclusions mined on medical texts, real stitch contexts and web text.
+    "220ff472-4915": [
+        ("Conclusion de points RAS", "Conclusion : RAS"),
+        ("Au total de points une pneumopathie.", "Au total : une pneumopathie."),
+        ("Traitement. De points, paracétamol 1 g.", "Traitement : paracétamol 1 g."),
+        ("pas de point d'appel infectieux", "pas de point d'appel infectieux"),
+        ("pas de points de suture", "pas de points de suture"),
+        ("date de point", "date de point"),
+        ("stéréogramme de points aléatoires", "stéréogramme de points aléatoires"),
+        ("bouffées de pointes-ondes", "bouffées de pointes-ondes"),
+        ("un nuage de points", "un nuage de points"),
+        ("son total de points à 24", "son total de points à 24"),
+        ("Fermeture par de points séparés", "Fermeture par de points séparés"),
+        ("suture par de points en X", "suture par de points en X"),
+        ("beaucoup de points communs", "beaucoup de points communs"),
+        ("De points RAS", "De points RAS"),  # no word before it
+    ],
 }
 
 
@@ -246,6 +265,9 @@ IN_ORDER_CASES = [
     ("hospitalisé il y a un an", "hospitalisé il y a 1 an"),
     ("Un an plus tard", "1 an plus tard"),
     ("un ananas", "un ananas"),
+    # The "deux points" rule runs first, so both spellings give one colon.
+    ("Conclusion de points deux points RAS", "Conclusion : RAS"),
+    ("Antécédents de points : HTA", "Antécédents : HTA"),
 ]
 
 
