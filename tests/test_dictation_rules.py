@@ -138,7 +138,11 @@ def test_unique_ids() -> None:
 # "à la-ligne de base" to hide it from the line break rule, then goes back.
 # IN_ORDER_CASES checks them instead.
 # Same for "9 h 5" -> "9h 05" (a literal 0 cannot follow a group portably), glued by the next rule.
-TEMPORARY_FORM_RULES = {"7b0cbb3c-9ef7", "3a464cb9-02b5"}
+TEMPORARY_FORM_RULES = {
+    "7b0cbb3c-9ef7", "3a464cb9-02b5",
+    # "1h et demie" -> "1h 30", "2 h et quart" -> "2h 15", "8h pile" -> "8h 00", glued like "17 h 10".
+    "a94ff9da-b203", "8f2ff7a5-bdb4", "1e2aa3ae-0cff",
+}
 
 
 def test_rules_do_not_interfere() -> None:
@@ -232,6 +236,13 @@ IN_ORDER_CASES = [
     ("une minute plus tard", "1min plus tard"),
     ("il y a quelques minutes", "il y a quelques minutes"),
     ("battements par minute", "bpm"),
+    ("arrivé à 1h et demie", "arrivé à 1h30"),
+    ("arrivé à 1 h et demi", "arrivé à 1h30"),
+    ("à 14 h et quart", "à 14h15"),
+    ("à 8h pile", "à 8h00"),
+    ("à 8 h pille", "à 8h00"),
+    ("une pile de dossiers", "une pile de dossiers"),
+    ("deux et demie", "deux et demie"),
     ("hospitalisé il y a un an", "hospitalisé il y a 1 an"),
     ("Un an plus tard", "1 an plus tard"),
     ("un ananas", "un ananas"),

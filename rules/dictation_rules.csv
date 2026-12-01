@@ -38,6 +38,9 @@ dd75543f-5838,J$1,\bJ\s+(\d+)\b,J 5,J5
 413b1174-2ebc,$1$2,"\b(\d+(?:[.,]\d+)?)\s+(h)\b",2 h,2h
 cc4927e7-30e4,$1 min,"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\s+minutes?\b",quarante minutes,quarante min
 8aee709e-140e,1min,\b[Uu]ne\s+minute\b,une minute,1min
+a94ff9da-b203,$1$2 30,"\b(\d{1,2})\s*(h)\s+et\s+demie?\b",1h et demie,1h 30
+8f2ff7a5-bdb4,$1$2 15,"\b(\d{1,2})\s*(h)\s+et\s+quart\b",2 h et quart,2h 15
+1e2aa3ae-0cff,$1$2 00,"\b(\d{1,2})\s*(h)\s+pil?le\b",8h pile,8h 00
 3a464cb9-02b5,$1$2 0$3,"\b(\d{1,2})\s*(h)\s+(\d)\b",9 h 5,9h 05
 caa99b6b-6b42,$1$2$3,"\b(\d{1,2})\s*(h)\s+([0-5]?\d)\b(?:\s*min\b)?",17 h 10,17h10
 bd20fc0e-fde8,$1$2,(\d)\s+(min)\b,40 min,40min
