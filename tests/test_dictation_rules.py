@@ -102,6 +102,12 @@ def test_no_uppercase_escape() -> None:
     assert not bad, bad
 
 
+def test_no_group_glued_to_a_name_char() -> None:
+    """Rust's regex reads "$1h" as the group named "1h" (empty): put the suffix in a group."""
+    bad = [r["id"] for r in load_rules() if re.search(r"\$\d+[A-Za-z_]", r["remplacement"])]
+    assert not bad, bad
+
+
 def test_extra_cases() -> None:
     rules = {r["id"]: r for r in load_rules()}
     bad = [(i, pre, post, apply(rules[i], pre)) for i, cases in EXTRA_CASES.items()
@@ -131,7 +137,8 @@ def test_unique_ids() -> None:
 # own example never survives the whole list: "à la ligne de base" becomes
 # "à la-ligne de base" to hide it from the line break rule, then goes back.
 # IN_ORDER_CASES checks them instead.
-TEMPORARY_FORM_RULES = {"7b0cbb3c-9ef7"}
+# Same for "9 h 5" -> "9h 05" (a literal 0 cannot follow a group portably), glued by the next rule.
+TEMPORARY_FORM_RULES = {"7b0cbb3c-9ef7", "3a464cb9-02b5"}
 
 
 def test_rules_do_not_interfere() -> None:
@@ -161,15 +168,15 @@ IN_ORDER_CASES = [
     ("Examen deux points : normal", "Examen : normal"),
     ("Examen: deux points normal", "Examen : normal"),
     # Hours after a number become "h", per night/day/week becomes /nuit, /j, /sem.
-    ("dort une heure par nuit", "dort 1 h/nuit"),
-    ("Une heure après la prise", "1 h après la prise"),
+    ("dort une heure par nuit", "dort 1h/nuit"),
+    ("Une heure après la prise", "1h après la prise"),
     ("sommeil de six heures par nuit", "sommeil de six h/nuit"),
     ("marche deux heures par jour", "marche deux h/j"),
-    ("sport 3 heures par semaine", "sport 3 h/sem"),
+    ("sport 3 heures par semaine", "sport 3h/sem"),
     ("dort 1h par nuit", "dort 1h/nuit"),
     ("surveillance vingt-quatre heures sur vingt-quatre", "surveillance vingt-quatre h sur vingt-quatre"),
     ("à dix-huit heures", "à dix-huit h"),
-    ("pendant 1,5 heure", "pendant 1,5 h"),
+    ("pendant 1,5 heure", "pendant 1,5h"),
     ("se lève 3 fois par nuit", "se lève 3/nuit"),
     ("se lève trois fois par nuit", "se lève trois/nuit"),
     ("se lève une fois par nuit", "se lève 1/nuit"),
@@ -198,7 +205,7 @@ IN_ORDER_CASES = [
     ("des heures par jour", "des heures par jour"),
     # Per month after a number or hours.
     ("crises 3 par mois", "crises 3/mois"),
-    ("migraines 2 heures par mois", "migraines 2 h/mois"),
+    ("migraines 2 heures par mois", "migraines 2h/mois"),
     ("dort 1h par mois", "dort 1h/mois"),
     ("le premier par mois", "le premier par mois"),
     # "à la ligne" before "isoélectrique" or "de base" is a line, not a line break.
@@ -212,6 +219,22 @@ IN_ORDER_CASES = [
     ("auto- ou hétéroagressivité", "auto ou hétéroagressivité"),
     ("Auto- et hétéro-agressif", "Auto et hétéro-agressif"),
     ("auto-agressif", "auto-agressif"),
+    # A digit before "h" is glued, minutes after hours too; minutes become "min"
+    # ("Nmin" once the numbers are digits) and "un an" becomes "1 an".
+    ("à 17 h 10", "à 17h10"),
+    ("à 17h 10", "à 17h10"),
+    ("pendant 2 h 30 minutes", "pendant 2h30"),
+    ("à 9 h", "à 9h"),
+    ("à 9 h 5", "à 9h05"),
+    ("depuis vingt et une minutes", "depuis vingt et une minutes"),  # text2num gives "21 minutes" first in Plumed
+    ("depuis 40 minutes", "depuis 40min"),
+    ("depuis quarante minutes", "depuis quarante min"),
+    ("une minute plus tard", "1min plus tard"),
+    ("il y a quelques minutes", "il y a quelques minutes"),
+    ("battements par minute", "bpm"),
+    ("hospitalisé il y a un an", "hospitalisé il y a 1 an"),
+    ("Un an plus tard", "1 an plus tard"),
+    ("un ananas", "un ananas"),
 ]
 
 
@@ -231,6 +254,8 @@ if __name__ == "__main__":
     test_examples()
     test_unique_ids()
     test_no_uppercase_escape()
+    test_no_group_glued_to_a_name_char()
+    test_rules_do_not_interfere()
     test_in_order_cases()
     test_extra_cases()
     print(f"{len(load_rules())} dictation rules ok")

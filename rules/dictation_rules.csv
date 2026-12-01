@@ -26,15 +26,22 @@ cf7c658b-8cac,/an,\s*foi[es]\s+par\s+ans?,3 fois par ans,3/an
 e3b89b49-34e7,/nuit,\s*foi[es]\s+par\s+nuits?,3 fois par nuit,3/nuit
 db9b3b30-a7b1,1/$1,\b[Uu]ne/(j|nuit|sem|h|mois|an)\b,une/j,1/j
 70c421f0-ac75,$1 h,"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingt|trente|quarante|cinquante|soixante|cents?)\s+heures?\b",deux heures,deux h
-b5abebfa-c3ae, 1 h, +une\s+heures?\b,pendant une heure,pendant 1 h
-753e3936-f28d,1 h,^[Uu]ne\s+heures?\b,une heure,1 h
-07a43cb3-158f,$1/nuit,(\dh|\bh)\s+par\s+nuits?\b,1 h par nuit,1 h/nuit
-94372240-cc79,$1/j,(\dh|\bh)\s+par\s+jours?\b,2 h par jour,2 h/j
-4e654431-a687,$1/sem,(\dh|\bh)\s+par\s+semaines?\b,3 h par semaine,3 h/sem
+b5abebfa-c3ae, 1h, +une\s+heures?\b,pendant une heure,pendant 1h
+753e3936-f28d,1h,^[Uu]ne\s+heures?\b,une heure,1h
+07a43cb3-158f,$1/nuit,(\dh|\bh)\s+par\s+nuits?\b,1h par nuit,1h/nuit
+94372240-cc79,$1/j,(\dh|\bh)\s+par\s+jours?\b,2h par jour,2h/j
+4e654431-a687,$1/sem,(\dh|\bh)\s+par\s+semaines?\b,3h par semaine,3h/sem
 17edfeef-29b4,$1/mois,(\dh?|\bh)\s+par\s+mois\b,3 par mois,3/mois
 012235aa-ccc5,$1/$2,(?i)\b(\d+|z[eé]ro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\s+sur\s+(\d+|z[eé]ro|un|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\b,EVA 5 sur 10,EVA 5/10
 dd75543f-5838,J$1,\bJ\s+(\d+)\b,J 5,J5
 4fa12e22-330d,1 $1,\b[Uu]ne?\s+(g|mg|µg|mL|UI|cp|l/min|m2|mmHg)\b,un g,1 g
+413b1174-2ebc,$1$2,"\b(\d+(?:[.,]\d+)?)\s+(h)\b",2 h,2h
+cc4927e7-30e4,$1 min,"\b(\d+(?:[.,]\d+)?|deux|trois|quatre|cinq|six|sept|huit|neuf|dix|onze|douze|treize|quatorze|quinze|seize|vingts?|trente|quarante|cinquante|soixante|cents?)\s+minutes?\b",quarante minutes,quarante min
+8aee709e-140e,1min,\b[Uu]ne\s+minute\b,une minute,1min
+3a464cb9-02b5,$1$2 0$3,"\b(\d{1,2})\s*(h)\s+(\d)\b",9 h 5,9h 05
+caa99b6b-6b42,$1$2$3,"\b(\d{1,2})\s*(h)\s+([0-5]?\d)\b(?:\s*min\b)?",17 h 10,17h10
+bd20fc0e-fde8,$1$2,(\d)\s+(min)\b,40 min,40min
+d5d69d7b-4d3d,1 an,\b[Uu]n\s+ans?\b,un an,1 an
 
 # === ponctuation ===
 
