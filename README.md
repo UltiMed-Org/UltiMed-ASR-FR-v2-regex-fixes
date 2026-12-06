@@ -25,11 +25,11 @@ The drug and dictionary files also carry the **v1 rules, respelled to v2** (2026
 | file | what it fixes | variants | rules (merged) |
 |---|---|---|---|
 | `manual_fix_rules.jsonl` | hand-written fixes and decisions (`post-opératoire`, `scanner lodose` to `scanner low-dose`, `Diffu-K`, ...), dataset-agnostic, built by `scripts/05_build_manual_rules.py` from `inputs/` | 2,160 | 2,060 |
-| `drug_fix_rules.jsonl` | drug names, learned on the drugs subset, plus the v1 drug rules respelled (15,914 of the variants) and other models' variants (1,147 w4a8, 403 redux, 1,233 v2.1) | 23,754 | 4,146 |
-| `dictionary_fix_rules.jsonl` | medical terms, learned on the dictionary subset, then filtered against French news 2024, plus the v1 term rules respelled (111,356 of the variants) and other models' variants (12,769 w4a8, 9,460 redux, 13,456 v2.1) | 190,615 | 37,028 |
-| `parhaf_fix_rules.jsonl` | medical terms, learned on the PARHAF subset, plus other models' variants (872 w4a8, 456 redux, 1,018 v2.1) | 6,492 | 2,713 |
-| `parrot_fix_rules.jsonl` | medical terms, learned on the PARROT subset (test only), plus other models' variants (29 w4a8, 12 redux, 37 v2.1) | 225 | 153 |
-| `acronyms_fix_rules.jsonl` | medical terms, learned on the acronyms subset, plus other models' variants (8 w4a8, 1 redux, 10 v2.1) | 62 | 53 |
+| `drug_fix_rules.jsonl` | drug names, learned on the drugs subset, plus the v1 drug rules respelled (15,914 of the variants) and other models' variants (1,147 w4a8, 403 redux, 1,233 v2.1, 127 v2.1 int8) | 23,881 | 4,155 |
+| `dictionary_fix_rules.jsonl` | medical terms, learned on the dictionary subset, then filtered against French news 2024, plus the v1 term rules respelled (111,356 of the variants) and other models' variants (12,769 w4a8, 9,460 redux, 13,456 v2.1, 1,130 v2.1 int8) | 191,745 | 37,098 |
+| `parhaf_fix_rules.jsonl` | medical terms, learned on the PARHAF subset, plus other models' variants (872 w4a8, 456 redux, 1,018 v2.1, 82 v2.1 int8) | 6,574 | 2,723 |
+| `parrot_fix_rules.jsonl` | medical terms, learned on the PARROT subset (test only), plus other models' variants (29 w4a8, 12 redux, 37 v2.1, 2 v2.1 int8) | 227 | 154 |
+| `acronyms_fix_rules.jsonl` | medical terms, learned on the acronyms subset, plus other models' variants (8 w4a8, 1 redux, 10 v2.1, 3 v2.1 int8) | 65 | 53 |
 
 `rules/dictation_rules.csv` is a separate list, not ASR fixes: 74 dictation rules (44 for vital signs, units and frequencies, e.g. `tension 120 80` -> `TA : 120/80`, `3 fois par jour` -> `3/j`, `un g` -> `1 g`, `une heure par nuit` -> `1h/nuit`, `quarante minutes` -> `40min`, `17 h 10` -> `17h10`, `1h et demie` -> `1h30`, `8h pile` -> `8h00`, `3 fois par nuit` -> `3/nuit`, `EVA 5 sur 10` -> `EVA 5/10`, `J 5` -> `J5`, `3 par mois` -> `3/mois`; 28 for spoken punctuation and layout, e.g. `virgule` -> `, `, `Conclusion de points RAS` -> `Conclusion : RAS` (`de points` misheard for `deux points` by UltiMed v1 and v2, kept only where no real quantity of points can be meant, so `pas de points de suture` stays as is), `à la ligne` -> a newline, `ouvrez la parenthèse`, `nouvel alinéa`, two of them hiding `à la ligne de base` and `à la ligne isoélectrique` from the newline rule; 2 for words, in a `mots` section: a lone `Di` gives `Dit`, `auto-` before a space gives `auto`). They come from the `constante` and `ponctuation` sections of the [interhop murmure-regex](https://framagit.org/interhop/murmure-regex) repository (AGPLv3, written by the same author for Murmure), which this repository supersedes; its drug and medical-vocabulary sections were dropped, the fix files above replace them. The CSV keeps that repository's format: `id,remplacement,regex,example_pre,example_post`, `# === section ===` comment lines, plus an optional `name` column (a display label, empty for most rules; readers that ignore unknown columns are unaffected); in `remplacement`, `$N` is a group, `\n` a newline, and a trailing `\u` uppercases the next letter. Apply them in file order, after the fix files. `tests/test_dictation_rules.py` checks every rule on its own example. No lookup form: the regexes use no lookbehind. One rule (`220ff472-4915`, `de points`) uses lookaheads, which engines without lookarounds (Rust's `regex` crate) refuse: such apps need a fallback engine (`fancy-regex`) or skip that rule. Added in v2.1.0 with Claude Code.
 
@@ -163,7 +163,7 @@ Effect, six files in order (measured with Claude Code; same normalisation and v2
 
 UltiMed v2.1 (v1's training recipe on the v2 audio, see the model card) transcribed the whole v2 corpus in fp32 ONNX (`v21`). It got a full rule build (07, all splits, the release guards), and `scripts/12_import_extra_variants.py` added the variants it found that the six files lack, with the same checks as above (existing rules win, conflict decisions, text checks, 03's merge check on the labels, Wikipedia and the held-out news). No `--min-count` filter: v2.1's WER is close to v2's.
 
-Result: 15,755 variants imported (1,233 drugs, 13,456 dictionary, 1,019 PARHAF, 37 PARROT, 10 acronyms). The author's decision removed one more afterwards (`cubis` -> `pubis`, below), so 15,754 remain. The six files grow from 45,123 rules / 207,651 variants to 46,207 / 223,405.
+Result: 15,755 variants imported (1,233 drugs, 13,456 dictionary, 1,019 PARHAF, 37 PARROT, 10 acronyms). One more was removed afterwards (`cubis` -> `pubis`, below), so 15,754 remain. The six files grow from 45,123 rules / 207,651 variants to 46,207 / 223,405.
 
 Effect, six files in order (measured with Claude Code; same normalisation as above; better / worse clips in brackets). The v2.1 rows apply the rules to v2.1's own transcripts of the test splits, which the imported variants were mined from, so they show what the import fixes for v2.1 rather than how it generalizes:
 
@@ -186,7 +186,32 @@ Effect, six files in order (measured with Claude Code; same normalisation as abo
 - **On v2.1's transcripts the drug split goes from 2.27 % to 2.02 %**, with no split getting worse clips than before. v2's transcripts barely move (the files already held v2's errors), and none gets worse.
 - The 25 rewritten labels are the same 25 before and after: they predate this import, which adds none. The earlier tables measured 0 on an older copy of the labels; why 25 now rewrite was not investigated (TODO).
 - **The cost is 3 more rewritten news sentences**, all proper names: `bottes Papia` -> `Paupière`, `à Tourine` -> `Taurine` (a place in Mauritania), `de Pantine` -> `Pontines`. A fourth, `un cubis de Syrah` -> `un pubis de Syrah`, came from a v2.1 variant seen once; `cubi(s)` is everyday French (a wine box), so a decision in `inputs/conflict_resolutions.tsv` (taken by Claude Code, for the author to confirm) removed it (the news count was measured at 73 before that removal, 72 after).
-- Real speech (FLEURS, Common Voice, the author's dictations) was not re-measured: no v2.1 transcripts of those sets were at hand. The int8 and w4a8 builds of v2.1 are still being transcribed and will be imported separately.
+- Real speech (FLEURS, Common Voice, the author's dictations) was not re-measured: no v2.1 transcripts of those sets were at hand. The int8 build was imported next (below); the w4a8 build is still being transcribed and will be imported separately.
+
+### v2.1 int8 variants imported (2026-12-06)
+
+Same procedure on v2.1's int8 ONNX transcripts of the whole corpus (`v21-int8`): full rule build, then `scripts/12_import_extra_variants.py`. Result: 1,344 variants imported (127 drugs, 1,130 dictionary, 82 PARHAF, 2 PARROT, 3 acronyms); most of what int8 gets wrong, fp32 already got wrong the same way. The six files grow from 46,207 rules / 223,405 variants to 46,297 / 224,749.
+
+Effect, six files in order (measured with Claude Code, as above; "before" is the files after the fp32 import):
+
+| set | no rules | before | after |
+|---|---|---|---|
+| test drugs, v2.1 int8 | 3.91 % | 2.07 % (986 / 0) | 2.04 % (997 / 0) |
+| test dictionary, v2.1 int8 | 2.85 % | 2.16 % (11,850 / 5) | 2.15 % (11,913 / 5) |
+| test PARHAF, v2.1 int8 | 3.25 % | 2.76 % (1,374 / 3) | 2.75 % (1,379 / 3) |
+| test PARROT, v2.1 int8 | 4.08 % | 3.64 % (267 / 0) | 3.64 % (269 / 0) |
+| test acronyms, v2.1 int8 | 2.60 % | 2.30 % (8 / 0) | 2.30 % (8 / 0) |
+| test drugs, v2.1 fp32 | 3.89 % | 2.02 % (998 / 0) | 2.02 % (999 / 0) |
+| test dictionary, v2.1 fp32 | 2.85 % | 2.15 % (11,888 / 5) | 2.15 % (11,892 / 5) |
+| test PARHAF, v2.1 fp32 | 3.24 % | 2.75 % (1,368 / 2) | 2.75 % (1,369 / 2) |
+| test PARROT, v2.1 fp32 | 4.07 % | 3.63 % (268 / 0) | 3.62 % (269 / 0) |
+| test acronyms, v2.1 fp32 | 2.57 % | 2.27 % (8 / 0) | 2.27 % (8 / 0) |
+| v2 labels rewritten (602,776) | 0 | 25 | 25 |
+| French news 2023 rewritten, held out (100,000) | 0 | 72 | 73 |
+| VoxPopuli fr references rewritten (1,662) | 0 | 0 | 0 |
+
+- A small gain (int8 drugs 2.07 % -> 2.04 %), no new worse clip on any split.
+- The one new news rewrite is a proper name: `Billie Eilish, Metronomy ou Clairo` -> `Claireaux`.
 
 ## Releases and checksums
 
