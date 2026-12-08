@@ -233,20 +233,6 @@ def v1_report(v1: dict[str, list[dict]], new_target: dict[str, str | None]) -> t
     return report, origin
 
 
-_OFF_CHARSET = re.compile(rf"[^{b._WORD}\s'’-]")
-
-
-def off_charset(variant: str) -> bool:
-    """True when ``variant`` holds a character outside the letters the patterns' word bounds know (02's
-    ``_WORD``) plus spaces, hyphens and apostrophes: 08 cannot give such a variant a lookup key, so the
-    lookup form could not express its rule (v1 learned ``qup iv φ`` -> ``Quviviq``, ``θadiffus``).
-
-    >>> off_charset("qup iv φ"), off_charset("θadiffus"), off_charset("l'acéto-acétate")
-    (True, True, False)
-    """
-    return bool(_OFF_CHARSET.search(variant))
-
-
 def french_word_v1(variant: str) -> bool:
     """True for a one-word variant at least ``V1_MAX_WORD_ZIPF`` frequent in French (see that constant).
 
@@ -259,7 +245,7 @@ def french_word_v1(variant: str) -> bool:
 def screen(singles: list[dict], v2_keys: set[tuple], origin: dict[tuple, str]) -> tuple[list[dict], list[dict]]:
     """``(kept, rejected)`` of 02's rules built from the v1 report: v2 wins (``v2_variant``: a v2 file
     already rewrites the variant, so it keeps its v2 replacement), ``noop`` (the variant folds to its
-    target), ``unk``, ``charset`` (``off_charset``), ``french_word_v1`` (``french_word_v1``). Kept rules are trimmed to what a rule file needs, plus ``v1`` (the v1 file).
+    target), ``unk``, ``charset`` (02's ``off_charset``), ``french_word_v1`` (``french_word_v1``). Kept rules are trimmed to what a rule file needs, plus ``v1`` (the v1 file).
 
     >>> mk = lambda v, t: {"variant": v, "pattern": b.variant_pattern(v), "replacement": t, "count": 1}
     >>> singles = [mk("lodose", "Lodoz"), mk("acéto-acétate", "acéto-acétate"), mk("myrtazapine", "mirtazapine")]
@@ -271,7 +257,7 @@ def screen(singles: list[dict], v2_keys: set[tuple], origin: dict[tuple, str]) -
     for r in singles:
         k = b._key(r["variant"])
         reason = ("v2_variant" if k in v2_keys else "noop" if k == b._key(r["replacement"])
-                  else "unk" if u.has_unk(r["variant"]) else "charset" if off_charset(r["variant"])
+                  else "unk" if u.has_unk(r["variant"]) else "charset" if b.off_charset(r["variant"])
                   else "french_word_v1" if french_word_v1(r["variant"]) else None)
         if reason:
             rejected.append({"variant": r["variant"], "replacement": r["replacement"], "v1": origin[k], "reason": reason})

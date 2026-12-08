@@ -9,6 +9,8 @@ conservative regex fix rules for ASR output.
 A variant becomes a rule only if rewriting it can hardly be wrong. It is REJECTED when:
 
 - ``short``: under ``--min-len`` letters once folded (``isa``, ``lora``), or it holds a digit;
+- ``charset``: it holds a character outside the letters ``_WORD`` knows plus spaces, hyphens and
+  apostrophes (``alαfa`` -> ``alpha``, a Greek letter): 08 cannot give it a lookup key;
 - ``real_text``: it occurs in a correct LABEL of the corpus (``--labels``, default the
   release-wide ``99_hf_release/data/NeMO_files/full.jsonl`` plus ``PARROT/full.jsonl``, which it leaves out), i.e. it is a real word or
   phrase someone wrote (``prednisone`` heard for ``prednisolone``, ``de mi`` ...);
@@ -92,6 +94,20 @@ _ACCENTS = {"a": "aàâä", "e": "eéèêë", "i": "iîï", "o": "oôö", "u": "
 # letters, so œ too) because ``\w`` is Unicode in Python but ASCII-only in JavaScript.
 # The ``\\uXXXX`` escapes stay literal in the pattern: both engines read them.
 _WORD = r"0-9A-Za-z_\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u024F"
+_OFF_CHARSET = re.compile(rf"[^{_WORD}\s'’-]")
+
+
+def off_charset(variant: str) -> bool:
+    """True when ``variant`` holds a character outside ``_WORD`` plus spaces, hyphens and apostrophes:
+    08 cannot give such a variant a lookup key, so the lookup form could not express its rule (v1 learned
+    ``qup iv φ`` -> ``Quviviq``, ``θadiffus``; the v2.1 beam hypotheses gave ``alαfa`` -> ``alpha``).
+
+    >>> off_charset("qup iv φ"), off_charset("θadiffus"), off_charset("alαfa"), off_charset("l'acéto-acétate")
+    (True, True, True, False)
+    """
+    return bool(_OFF_CHARSET.search(variant))
+
+
 # Start bound: no letter or hyphen before the match, and an apostrophe only when it ends a
 # French elision (a lone d l n j m t s c, or qu as in jusqu'/lorsqu'), so "d'aménorée" is
 # fixed but a short variant never fires inside "aujourd'hui". Each lookbehind is fixed-width
@@ -381,6 +397,13 @@ def build_rules(report: dict, hyps: list[str], labels, lex: dict,
     >>> pardee = {"pardee": {"errors": {"part d": 8}, "targets": {}}}
     >>> build_rules(pardee, ["part d ee"] * 8, ["il nous fait part d'un stress"], {})[1][0]["reason"]
     'real_text'
+
+    A variant with a letter outside ``_WORD`` has no lookup key in 08, so no rule (a beam hypothesis
+    wrote ``alαfa`` for ``alpha``):
+
+    >>> greek = {"alpha": {"errors": {"alαfa": 3}, "targets": {}}}
+    >>> build_rules(greek, ["alαfa"] * 3, [], {})[1][0]["reason"]
+    'charset'
     """
     # Folded variant -> {target: count}; the displayed variant is its most frequent spelling.
     by_key, spelling, drug_of, clips = group_variants(report)
@@ -403,6 +426,8 @@ def build_rules(report: dict, hyps: list[str], labels, lex: dict,
         reason = None
         if len("".join(k).replace("'", "")) < min_len or re.search(r"\d", variant):
             reason = "short"
+        elif off_charset(variant):
+            reason = "charset"
         elif contains_target(variant, target):
             reason = "contains_target"
         elif len(k) == 1 and k[0] in lex:

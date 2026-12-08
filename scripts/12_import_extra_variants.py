@@ -18,7 +18,7 @@ apply to them.
    PARROT -> parrot, acronyms), its count the one of ``rules.unmerged.jsonl``.
 2. **Screen** (``screen_build``): ``existing`` (any of the six files, or an earlier build or subset of this
    run, already rewrites it: existing rules win, so no variant gets two replacements), ``noop``, ``unk``,
-   ``charset`` (11's ``off_charset``), and ``min_count`` for a source given ``--min-count SOURCE=N``: a
+   ``charset`` (02's ``off_charset``), and ``min_count`` for a source given ``--min-count SOURCE=N``: a
    variant seen fewer than N times in its build is kept only if an earlier ``--build`` or the v1 rules
    (``--v1-dir``) also hold it (corroborated). Then 09's ``resolve`` (conflict decisions, extra-name title
    guard, label conventions, recasing to the labels) on what is left, with the current ``inputs/``.
@@ -114,7 +114,7 @@ def screen_build(rules: list[tuple[str, dict]], source: str, claimed: set[tuple]
         v = r["variant"]
         k = b._key(v)
         reason = ("existing" if k in claimed else "noop" if k == b._key(r["replacement"])
-                  else "unk" if u.has_unk(v) else "charset" if r11.off_charset(v)
+                  else "unk" if u.has_unk(v) else "charset" if r11.b.off_charset(v)
                   else "min_count" if r.get("count", 1) < min_count and k not in corroborated else None)
         if reason:
             rejected.append({"variant": v, "replacement": r["replacement"], "source": source, "file": n,
