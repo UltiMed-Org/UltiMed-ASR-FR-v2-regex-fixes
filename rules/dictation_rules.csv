@@ -81,3 +81,11 @@ a6f92682-8234,\n\n,"(?i)\s*(?:(?:sauts?|sots?|sceau)\sde|sous\sd['’]une)\slign
 
 407af55e-f4ec,Dit$1,\bDi(\s),Di venir de Paris,Dit venir de Paris
 129c4e31-cc11,$1$2,(?i)\b(auto)-(\s),auto- ou hétéroagressivité,auto ou hétéroagressivité
+
+# === acronymes ===
+
+ccf1580d-7f34,HAV,(?i)\bh[.\s]?a[.\s]?v\b,patient en hav,patient en HAV,HAV
+515dd3cf-3a38,SPDT,(?i)\bs[.\s]?p[.\s]?d[.\s]?t\b,admis en spdt,admis en SPDT,SPDT
+9169657a-9e38,SPPI,(?i)\bs[.\s]?p[.\s]?p[.\s]?i\b,admis en sppi,admis en SPPI,SPPI
+10c5184e-5150,SPDRE,(?i)\bs[.\s]?p[.\s]?d[.\s]?r[.\s]?e\b,admis en spdre,admis en SPDRE,SPDRE
+9695e38a-5406,SDRE,(?i)\bs[.\s]?d[.\s]?r[.\s]?e\b,admis en sdre,admis en SDRE,SDRE

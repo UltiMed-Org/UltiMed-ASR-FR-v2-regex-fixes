@@ -32,6 +32,14 @@ def apply(rule: dict, text: str) -> str:
 
 # Extra (input, expected) cases per rule id, beyond the CSV's own example.
 EXTRA_CASES = {
+    # Acronyms of French psychiatric care (HAV, SPDT, SPPI, SPDRE, SDRE) always in capitals.
+    "ccf1580d-7f34": [
+        ("Hav libre", "HAV libre"), ("H.A.V", "HAV"), ("au Havre", "au Havre"), ("une hava", "une hava"),
+    ],
+    "515dd3cf-3a38": [("Spdt", "SPDT"), ("S.P.D.T.", "SPDT."), ("en spdre", "en spdre")],
+    "9169657a-9e38": [("Sppi", "SPPI"), ("SP PI", "SPPI")],
+    "10c5184e-5150": [("Spdre", "SPDRE"), ("S.P.D.R.E", "SPDRE"), ("SPD RE", "SPDRE")],
+    "9695e38a-5406": [("Sdre levée", "SDRE levée"), ("SD RE", "SDRE"), ("en spdre", "en spdre")],
     "fffca02a-719c": [
         ("pouls soixante-quinze régulier", "FC soixante-quinze bpm régulier"),
         ("pouls soixante et onze", "FC soixante et onze bpm"),
