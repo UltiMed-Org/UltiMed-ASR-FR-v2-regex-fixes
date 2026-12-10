@@ -272,7 +272,7 @@ Effect, six files in order (same normalisation as above; "before" is the files a
 
 - On these plain transcripts the gain is small (about 100 more clips fixed on the dictionary test split, a few on the others), as expected: v2.1's clean-audio mistakes were already imported on 2026-12-05. The import is meant for audio unlike the TTS corpus.
 - Real voice is where it shows. On the 147 select clips of the real-voice set (one real speaker dictating, never used for training or mining), transcribed by the 3.4.0 checkpoint (the v2.1 candidate), drug names written right go from 59 of 117 without rules to 83 with the 2026-12-09 files and 88 with these. Examples the new variants fix: `Par acétabole` -> `Paracétamol`, `Fondaparinus` -> `Fondaparinux`, `Modafini l'a` -> `Modafinil l'a`, `oesempic` -> `Ozempic`, `Surosémide` -> `Furosémide`. 88 of 117 is a single speaker, so take it as a direction more than a measure (about +-9 points at this size).
-- 16 variants were removed by hand after the import, after reading every change it made on the test splits and the news, and appended to the import's rejected list: 4 that matched inside a manual rule's variant (now screened by 12, see above); `allève` -> `la lèvre`, because the pattern accepts an elided `l'` so the name Laleve, heard as `l'allève`, became `l'la lèvre` (the article-initial replacement under an elision is a known class: 1,627 vowel-initial variants have it, the fix belongs in 02's pattern builder); and 11 that rewrote ordinary words in the news (`fibrées`, `gyros`, `scripting`, `blending`, `bilingual`, `apithérapie`, `moniliose`, `tanners`, `humanit`, `lactus`, `sécréton`). The news set was used for these 11 choices, so its 95 below is no longer a strict held-out number.
+- 16 variants were removed by hand after the import, after reading every change it made on the test splits and the news, and appended to the import's rejected list: 4 that matched inside a manual rule's variant (now screened by 12, see above); `allève` -> `la lèvre`, because the pattern accepts an elided `l'` so the name Laleve, heard as `l'allève`, became `l'la lèvre` (fixed for every rule the same day: see `"no_elision": true` below); and 11 that rewrote ordinary words in the news (`fibrées`, `gyros`, `scripting`, `blending`, `bilingual`, `apithérapie`, `moniliose`, `tanners`, `humanit`, `lactus`, `sécréton`). The news set was used for these 11 choices, so its 95 below is no longer a strict held-out number.
 - The 22 new news rewrites left are proper names that sound like a medical term (`Daniel Scheinert` -> `Steinert`, `Turmus Ayya` -> `Tonus Ayya`, `Amster` -> `Amsler`, `Navot` -> `Naboth`) plus one real fix (`Aedus japonicus` -> `Aedes japonicus`). They are kept, as on 2026-12-05: a name the model hears as a medical term is rare in a medical dictation, and the term is what these files are for.
 - No new worse clip on any test split (PARHAF w4a8: 1 before and after), no new label rewrite, nothing in VoxPopuli.
 
@@ -307,16 +307,16 @@ One JSON rule per line, applied top to bottom, file after file. For each rule:
 - replace every match with `replacement`;
 - when the matched text starts with a capital and the replacement does not, capitalise the replacement's first letter.
 
-A rule with `"before_vowel": true` (only in the manual file) ends on the whitespace before a word starting with a vowel or `h` instead of a word end, and its replacement eats that whitespace (`trocarde aspiration` becomes `trocart d'aspiration`). A rule with `"name": true` is also a French surname (an INSEE name given to 02 `--names`, or one of the hand-kept `inputs/extra_names.txt` that 09 adds, such as `Malar`): its pattern already skips a match right after a title like `docteur`, so the surname in `docteur X` is left alone. Merged rules carry a `variants` list (one alternation per replacement); unmerged ones a single `variant` plus build statistics.
+A rule with `"before_vowel": true` (only in the manual file) ends on the whitespace before a word starting with a vowel or `h` instead of a word end, and its replacement eats that whitespace (`trocarde aspiration` becomes `trocart d'aspiration`). A rule with `"name": true` is also a French surname (an INSEE name given to 02 `--names`, or one of the hand-kept `inputs/extra_names.txt` that 09 adds, such as `Malar`): its pattern already skips a match right after a title like `docteur`, so the surname in `docteur X` is left alone. A rule with `"no_elision": true` has a replacement starting with an article or another word that cannot follow an elided article (`la`, `le`, `l'`, `d'`, `du`, `aux`, `et`, `sous`...; 02's `guard_elision`, applied by 02, 05 and 09): its pattern never matches right after an apostrophe, so `asperlatine` -> `la scarlatine` still fixes `une asperlatine` but leaves `l'asperlatine` alone instead of writing `l'la scarlatine` (5,709 rules since 2026-12-10). Vowel-initial words that do follow an elision (`un`, `une`, `en`, `y`, `on`: `d'une`, `qu'en`) are not guarded, nor content words (`abdomicine` -> `daptomycine` still turns `l'abdomicine` into `l'daptomycine`, keeping the drug name). Merged rules carry a `variants` list (one alternation per replacement); unmerged ones a single `variant` plus build statistics.
 
 With tens of thousands of rules a naive loop over every rule for every sentence is slow: index each rule under a literal anchor of its variants and only try the rules whose anchor occurs in the text. Two implementations do this: `compile_rules` in `scripts/02_build_fix_rules.py` (Python) and `scripts/bench/regex-rescore.mjs` in the [parakeet-ultra ONNX repo](https://huggingface.co/Olicorne/parakeet-tdt-0.6b-v3-ultra-onnx) (JavaScript). [parakeet_web](https://parakeetweb.olicorne.org/) applies them in the browser.
 
 ## Lookup form (`lookup/*.lookup.json`)
 
-The patterns need lookbehind (word bounds, French elisions, the title guard), which some regex engines lack. A lookup file holds the same rules as plain data, so a consumer only walks characters and reads dictionaries. It is valid JSON with one rule per line (the two rules below are illustrations):
+The patterns need lookbehind (word bounds, French elisions, the title guard), which some regex engines lack. A lookup file holds the same rules as plain data, so a consumer only walks characters and reads dictionaries. It is valid JSON with one rule per line (the three rules below are illustrations):
 
 ```json
-{"format": "ultimed-fix-rules-lookup", "version": 2,
+{"format": "ultimed-fix-rules-lookup", "version": 3,
  "source": "drug_fix_rules.jsonl", "source_sha256": "...",
  "spec": {"word_chars": [[48, 57], [65, 90], ...], "separators": "\t\n ... -", "whitespace": "...",
           "apostrophes": "'’", "case_map": {"A": "a", ...}, "accent_map": {"é": "e", ...},
@@ -324,6 +324,7 @@ The patterns need lookbehind (word bounds, French elisions, the title guard), wh
  "rules": [
   {"to": "mirtazapine", "keys": ["myrtazapine", "mire tazapine"]},
   {"to": "Humira", "keys": ["mirat"], "not_after": true},
+  {"to": "la scarlatine", "keys": ["asperlatine"], "no_elision": true},
   ...]}
 ```
 
@@ -338,8 +339,9 @@ Matching rules, which `scripts/apply_lookup.py` (no regex, under 300 lines with 
 3. A key ending on an apostrophe swallows the whitespace after it, minus one space if a word character or hyphen follows.
 4. Within one rule, matches are found left to right and never overlap. At one start position the rule's FIRST key (in its `keys` order) that matches wins, not the longest. The bounds always look at the text as it was before that rule ran.
 5. A rule with `"not_after": true` does not match right after a title from `spec.titles` followed by one space (the surname guard of `"name": true`).
-6. A rule with `"before_vowel": true` (version 2; version 1 files had none) matches only when whitespace then a character of `spec.vowels` follow the key, and the match runs up to that character, the whitespace included, so `to` (ending on an apostrophe) is glued to the next word.
-7. When the matched text starts with an uppercase letter and `to` starts with a lowercase one, the replacement's first letter is uppercased.
+6. A rule with `"no_elision": true` (version 3; older files had none) does not match right after an apostrophe, even one ending a French elision (the article guard of the regex rules).
+7. A rule with `"before_vowel": true` (version 2; version 1 files had none) matches only when whitespace then a character of `spec.vowels` follow the key, and the match runs up to that character, the whitespace included, so `to` (ending on an apostrophe) is glued to the next word.
+8. When the matched text starts with an uppercase letter and `to` starts with a lowercase one, the replacement's first letter is uppercased.
 
 Only rules that match change anything, so a consumer can build one dictionary from every key to its `(rule index, key rank)` pairs, find all matches in one pass, apply the lowest-index matching rule, and repeat with the rules after it. That is what `apply_lookup.py` does:
 
@@ -350,18 +352,18 @@ uv run scripts/apply_lookup.py lookup/drug_fix_rules.lookup.json lookup/manual_f
 
 The lookup files are about 7 times smaller than the regex files, because they drop the patterns and the build statistics:
 
-| file | rules | keys | `not_after` rules | regex file (bytes) | lookup file (bytes) |
-|---|---|---|---|---|---|
-| `manual_fix_rules` | 2,114 | 2,257 | 0 | 833,509 | 124,737 |
-| `drug_fix_rules` | 4,205 | 24,863 | 59 | 3,306,898 | 500,663 |
-| `dictionary_fix_rules` | 37,896 | 202,909 | 884 | 32,513,144 | 4,842,292 |
-| `parhaf_fix_rules` | 2,889 | 7,392 | 51 | 1,630,788 | 211,543 |
-| `parrot_fix_rules` | 159 | 249 | 1 | 80,614 | 11,958 |
-| `acronyms_fix_rules` | 54 | 69 | 0 | 26,193 | 5,231 |
+| file | rules | keys | `not_after` rules | `no_elision` rules | regex file (bytes) | lookup file (bytes) |
+|---|---|---|---|---|---|---|
+| `manual_fix_rules` | 2,114 | 2,257 | 0 | 91 | 826,047 | 126,557 |
+| `drug_fix_rules` | 4,803 | 38,538 | 102 | 1,235 | 4,745,844 | 739,516 |
+| `dictionary_fix_rules` | 47,283 | 359,973 | 1,345 | 3,944 | 52,873,772 | 7,878,115 |
+| `parhaf_fix_rules` | 5,052 | 21,080 | 97 | 429 | 3,676,455 | 502,753 |
+| `parrot_fix_rules` | 311 | 587 | 2 | 6 | 172,343 | 22,900 |
+| `acronyms_fix_rules` | 110 | 179 | 0 | 4 | 58,442 | 9,207 |
 
 ### How the lookups are built
 
-`uv run scripts/08_build_lookup.py rules/*_fix_rules.jsonl` writes `lookup/<name>.lookup.json` for the six rule files. Do not pass `rules/*.jsonl`: that glob also catches `confusion_groups.jsonl`, which is not a rule file and stops the build with `KeyError: 'variant'`. Nothing is reinterpreted: each rule's pattern is first rebuilt from its variants with the same functions that wrote it (`variant_pattern` in 02, the merge scaffolding of 03) and must equal the stored pattern byte for byte, so the keys describe exactly what the regex matches. A rule that does not rebuild stops the build instead of being approximated; none of the 47,317 rules fails. The lookup records the SHA-256 of its source, and `05_build_manual_rules.py` and `07_build_dataset_rules.sh` write the lookup form each time they write rules.
+`uv run scripts/08_build_lookup.py rules/*_fix_rules.jsonl` writes `lookup/<name>.lookup.json` for the six rule files. Do not pass `rules/*.jsonl`: that glob also catches `confusion_groups.jsonl`, which is not a rule file and stops the build with `KeyError: 'variant'`. Nothing is reinterpreted: each rule's pattern is first rebuilt from its variants with the same functions that wrote it (`variant_pattern` in 02, the merge scaffolding of 03) and must equal the stored pattern byte for byte, so the keys describe exactly what the regex matches. A rule that does not rebuild stops the build instead of being approximated; none of the 59,673 rules fails. The lookup records the SHA-256 of its source, and `05_build_manual_rules.py` and `07_build_dataset_rules.sh` write the lookup form each time they write rules.
 
 ### Equivalence
 
