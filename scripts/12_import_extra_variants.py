@@ -18,7 +18,9 @@ apply to them.
    PARROT -> parrot, acronyms), its count the one of ``rules.unmerged.jsonl``.
 2. **Screen** (``screen_build``): ``existing`` (any of the six files, or an earlier build or subset of this
    run, already rewrites it: existing rules win, so no variant gets two replacements), ``noop``, ``unk``,
-   ``charset`` (02's ``off_charset``), and ``min_count`` for a source given ``--min-count SOURCE=N``: a
+   ``charset`` (02's ``off_charset``), ``manual`` (it matches inside a variant of the hand-written manual
+   file, which runs last: the learned rule would rewrite ``un curique`` to ``un purique`` before the
+   manual rule ``un curique`` -> ``incurique`` sees it), and ``min_count`` for a source given ``--min-count SOURCE=N``: a
    variant seen fewer than N times in its build is kept only if an earlier ``--build`` or the v1 rules
    (``--v1-dir``) also hold it (corroborated). Then 09's ``resolve`` (conflict decisions, extra-name title
    guard, label conventions, recasing to the labels) on what is left, with the current ``inputs/``.
@@ -41,6 +43,7 @@ This file was written by Claude Code.
 from __future__ import annotations
 
 import importlib.util
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -97,10 +100,11 @@ def read_build(build_dir: Path) -> list[tuple[str, dict]]:
 
 
 def screen_build(rules: list[tuple[str, dict]], source: str, claimed: set[tuple], corroborated: set[tuple],
-                 min_count: int) -> tuple[list[dict], list[dict]]:
+                 min_count: int, manual: tuple[str, ...] = ()) -> tuple[list[dict], list[dict]]:
     """``(kept, rejected)`` of one build's ``(file, rule)`` pairs; ``claimed`` (the variant keys some rule
     already rewrites) grows with the kept ones, so the first build and subset to hold a variant win it.
     Kept rules carry ``file`` and ``source``, the bookkeeping ``merge_import`` keeps out of the files.
+    ``manual`` holds the variants of the manual file: a rule whose pattern matches inside one is rejected.
 
     >>> mk = lambda v, n: {"variant": v, "pattern": b.variant_pattern(v), "replacement": "X", "count": n}
     >>> rules = [("drug", mk("aa", 1)), ("dictionary", mk("aa", 5)), ("drug", mk("bb", 1)), ("drug", mk("cc", 1)),
@@ -108,6 +112,9 @@ def screen_build(rules: list[tuple[str, dict]], source: str, claimed: set[tuple]
     >>> keep, rej = screen_build(rules, "redux-v2", {("ee",)}, {("aa",)}, 2)
     >>> [(r["file"], r["variant"]) for r in keep], [(r["variant"], r["reason"]) for r in rej]
     ([('drug', 'aa'), ('drug', 'dd')], [('aa', 'existing'), ('bb', 'min_count'), ('cc', 'min_count'), ('x', 'noop'), ('ee', 'existing')])
+    >>> keep, rej = screen_build([("dictionary", mk("curique", 1)), ("dictionary", mk("cur", 1))], "s", set(), set(), 1, ("un curique",))
+    >>> [r["variant"] for r in keep], [(r["variant"], r["reason"]) for r in rej]
+    (['cur'], [('curique', 'manual')])
     """
     keep, rejected = [], []
     for n, r in rules:
@@ -115,7 +122,8 @@ def screen_build(rules: list[tuple[str, dict]], source: str, claimed: set[tuple]
         k = b._key(v)
         reason = ("existing" if k in claimed else "noop" if k == b._key(r["replacement"])
                   else "unk" if u.has_unk(v) else "charset" if r11.b.off_charset(v)
-                  else "min_count" if r.get("count", 1) < min_count and k not in corroborated else None)
+                  else "min_count" if r.get("count", 1) < min_count and k not in corroborated
+                  else "manual" if any(re.search(r["pattern"], t) for t in manual) else None)
         if reason:
             rejected.append({"variant": v, "replacement": r["replacement"], "source": source, "file": n,
                              "reason": reason})
@@ -172,10 +180,11 @@ def main(hyps_path: Path, builds: tuple[str, ...], min_counts: tuple[str, ...], 
     claimed = {b._key(v) for rs in files.values() for r in rs for v in variants_of(r)}
     corroborated = {b._key(v) for p in sorted(v1_dir.glob("*_fix_rules.jsonl")) for r in util.read_jsonl(p)
                     for v in variants_of(r)}
+    manual = tuple(v for r in files["manual"] for v in variants_of(r))
     keep, rejected = [], []
     for source, d in build_dirs.items():
         rules = read_build(d)
-        k, rej = screen_build(rules, source, claimed, corroborated, thresholds.get(source, 1))
+        k, rej = screen_build(rules, source, claimed, corroborated, thresholds.get(source, 1), manual)
         logger.info(f"{source}: {len(rules)} variants, {len(k)} new kept, rejected {dict(Counter(r['reason'] for r in rej))}")
         if source in thresholds:
             low = [r for r in k if r.get("count", 1) < thresholds[source]]
