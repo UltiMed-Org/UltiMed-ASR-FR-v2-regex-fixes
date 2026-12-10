@@ -35,7 +35,9 @@ A match must start on a word character that does not follow a word character, a 
 an apostrophe, except the apostrophe of a French elision (a lone ``d l n j m t s c``, or
 ``qu``); it must end before a character that is neither a word character nor a hyphen. A
 rule with ``not_after`` never starts right after one of ``spec.titles`` plus one space
-(``docteur Mirat`` keeps the surname). A rule with ``before_vowel`` (lookup version 2,
+(``docteur Mirat`` keeps the surname). A rule with ``no_elision`` (lookup version 3) never
+starts right after an apostrophe, elision included (its replacement starts with an article:
+``l'allève`` must not become ``l'la lèvre``). A rule with ``before_vowel`` (lookup version 2,
 hand rules only) matches only when whitespace then a character of ``spec.vowels`` follow
 the key, and its match runs to that character, the whitespace included (``trocarde
 aspiration`` -> ``trocart d'`` + ``aspiration``). A key ending with an apostrophe swallows
@@ -67,7 +69,8 @@ class Lookup:
     Attributes
     ----------
     rules : list[dict]
-        The file's rules in application order: ``to``, optional ``not_after`` and ``before_vowel``.
+        The file's rules in application order: ``to``, optional ``not_after``, ``no_elision`` and
+        ``before_vowel``.
     table : dict[str, list[tuple[int, int]]]
         Key -> ``(rule index, key rank within that rule)`` for every rule holding it, rule
         index ascending (two rules may share a key, and one rule may list a key twice when
@@ -103,7 +106,7 @@ class Lookup:
         Lookup
         """
         data = json.loads(Path(path).read_text(encoding="utf-8"))
-        assert data["format"] == "ultimed-fix-rules-lookup" and data["version"] in (1, 2), path
+        assert data["format"] == "ultimed-fix-rules-lookup" and data["version"] in (1, 2, 3), path
         spec = data["spec"]
         table: dict[str, list[tuple[int, int]]] = {}
         for i, r in enumerate(data["rules"]):
@@ -227,8 +230,10 @@ class Lookup:
                 continue
             for key, end in self._parses(text, p):
                 for i, rank in self.table.get(key, ()):
-                    if i > after and not (self.rules[i].get("not_after") and self._after_title(text, p)):
-                        e = self._before_vowel(text, end) if self.rules[i].get("before_vowel") else end
+                    r = self.rules[i]
+                    if i > after and not (r.get("not_after") and self._after_title(text, p)) \
+                            and not (r.get("no_elision") and p > 0 and text[p - 1] in self.apostrophes):
+                        e = self._before_vowel(text, end) if r.get("before_vowel") else end
                         if e >= 0:
                             found.setdefault(i, []).append((p, rank, e))
         return found

@@ -116,6 +116,17 @@ _START = (rf"(?<![{_WORD}-])"
           rf"(?:(?<!['’])|(?<=(?<![{_WORD}])[dlnjmtsc]['’])|(?<=qu['’]))")
 
 
+# The same bound without the elision: no apostrophe at all before the match. Rules whose replacement starts with
+# a word that never follows an elided article (``guard_elision``) use it, so "l'allève" does not become
+# "l'la lèvre" through ``allève`` -> ``la lèvre``.
+_START_NO_ELISION = rf"(?<![{_WORD}-])(?<!['’])"
+# Replacement first words that cannot follow an elided article: articles, prepositions, conjunctions and
+# determiners. Vowel-initial words that can ("d'un", "d'une", "qu'en", "n'y", "l'on", "d'où", "d'avec") are
+# not listed, nor content words: "l'abdomicine" -> "l'daptomycine" still fixes the drug name.
+_NO_ELISION_WORDS = frozenset(
+    "le la les de du des au aux à a et ou par pour sur sous sans dans chez vers sa son ses ce cet cette ces "
+    "mon ma mes ton ta tes notre nos votre vos leur leurs que qui ne se je me te".split())
+_ELIDED = re.compile(r"(?:[dlnjmtsc]|qu)['’]", re.IGNORECASE)
 _END = rf"(?![{_WORD}-])"  # end bound: no letter or hyphen after the match
 # A hand rule may only fire before a word starting with a vowel or h (inputs/conflict_resolutions.tsv,
 # context ``before_vowel``): it ends on the whitespace after the variant, which the replacement consumes
@@ -158,6 +169,53 @@ def guard_names(rules: list[dict], names: set[str]) -> int:
         if not r.get("name") and any(fold(v).strip() in names for v in r.get("variants") or [r["variant"]]):
             r["pattern"], r["name"] = _AFTER_TITLE + r["pattern"], True
             n += 1
+    return n
+
+
+def rule_prefix(r: dict) -> str:
+    """What ``r``'s pattern starts with before the variant body: the title guard (``"name"``), then the start
+    bound, without the elision for a ``"no_elision"`` rule."""
+    return (_AFTER_TITLE if r.get("name") else "") + (_START_NO_ELISION if r.get("no_elision") else _START)
+
+
+def no_elision(replacement: str) -> bool:
+    """True if ``replacement`` starts with a word that cannot follow an elided article.
+
+    >>> [no_elision(t) for t in ("la lèvre", "L'ibuprofène", "aux diurétiques", "une paroxétine", "daptomycine")]
+    [True, True, True, False, False]
+    """
+    first = replacement.split(maxsplit=1)[0].lower() if replacement.strip() else ""
+    return first in _NO_ELISION_WORDS or bool(_ELIDED.match(first))
+
+
+def guard_elision(rules: list[dict]) -> int:
+    """Keep the rules whose replacement starts with an article or another word that cannot follow an elision
+    (``no_elision``) from matching right after an apostrophe; returns how many rules changed.
+
+    The pattern's start bound becomes ``_START_NO_ELISION`` and the rule gets ``"no_elision": true``. Merged
+    and title-guarded rules are handled, and a rule already guarded is left alone, so 09 can rerun this on
+    finished files. Without it ``allève`` -> ``la lèvre`` turned "l'allève" into "l'la lèvre".
+
+    >>> rules = [{"variant": v, "pattern": variant_pattern(v), "replacement": t} for v, t in
+    ...          [("allève", "la lèvre"), ("aménorée", "aménorrhée")]]
+    >>> guard_elision(rules), guard_elision(rules), [r.get("no_elision") for r in rules]
+    (1, 0, [True, None])
+    >>> [apply_rules(t, rules) for t in ("l'allève", "L’allève", "une allève", "d'aménorée")]
+    ["l'allève", 'L’allève', 'une la lèvre', "d'aménorrhée"]
+    >>> named = {"variant": "allève", "pattern": _AFTER_TITLE + variant_pattern("allève"), "replacement": "la lèvre",
+    ...          "name": True}
+    >>> guard_elision([named]), named["pattern"] == rule_prefix(named) + variant_pattern("allève")[len(_START):]
+    (1, True)
+    """
+    n = 0
+    for r in rules:
+        if r.get("no_elision") or not no_elision(r["replacement"]):
+            continue
+        pre = rule_prefix(r)
+        assert r["pattern"].startswith(pre), r
+        r["no_elision"] = True
+        r["pattern"] = rule_prefix(r) + r["pattern"][len(pre):]
+        n += 1
     return n
 
 
@@ -614,6 +672,7 @@ def main(hyps: tuple[Path, ...], errors_paths: tuple[Path, ...], labels_paths: t
     if names_paths:
         names = {fold(t).strip() for p in names_paths for t in util.read_texts(p, "text")}
         logger.info(f"{guard_names(rules, names)} rules are also French names: kept, but not after a title")
+    logger.info(f"{guard_elision(rules)} rules start with an article or the like: never after an elision")
     rejected_out = out.with_suffix(".rejected.jsonl")
     for path, rows in ((out, rules), (rejected_out, rejected)):
         util.write_jsonl(path, rows)

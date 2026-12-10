@@ -35,6 +35,9 @@
    title guard (``guard_names``, merged rules included): ``le docteur Malar`` stays, ``os malar``
    still becomes ``os malaire``. A rule already guarded is left alone, so rerunning is harmless.
    This is the one place the list is applied: 07 calls 09 with the default.
+5. Every rule whose replacement starts with an article or another word that cannot follow an
+   elision gets 02's elision guard (``guard_elision``): ``allève`` -> ``la lèvre`` still fixes
+   "une allève" but leaves "l'allève" alone instead of writing "l'la lèvre". Rerunning is harmless.
 
 Rules with the same replacement are not re-merged: a merge must be checked on texts (03).
 
@@ -284,7 +287,8 @@ def resolve(rules: list[dict], resolution_lines, name_lines, texts: list[str] | 
 
     1. drop the variants ``resolution_lines`` (``inputs/conflict_resolutions.tsv``) decides, 2. title guard for the
     rules with a variant in ``name_lines`` (``inputs/extra_names.txt``), 3. label conventions (``conventions``,
-    label-backed when ``texts`` is given), 4. recasing to the labels (``recase_rules``, only with ``texts``).
+    label-backed when ``texts`` is given), 4. recasing to the labels (``recase_rules``, only with ``texts``),
+    5. elision guard for the rules whose replacement starts with an article.
     ``main`` runs it on one file; ``11_import_v1_rules.py`` runs it on the v1 rules it imports, so both get the
     exact same respelling passes. ``name`` only labels the log lines.
     """
@@ -299,6 +303,7 @@ def resolve(rules: list[dict], resolution_lines, name_lines, texts: list[str] | 
         logger.info(f"{len(refused)} respellings refused, the labels do not back them: {refused[:20]}")
     if texts is not None and recase_rules:
         recase_to_labels(rules, texts)
+    logger.info(f"{b.guard_elision(rules)} more rules kept from firing after an elision (article replacement)")
     return rules
 
 

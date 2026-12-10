@@ -35,8 +35,7 @@ _uspec.loader.exec_module(util)
 b = util.load_script("b", "02_build_fix_rules.py")
 
 
-def _prefix(r: dict) -> str:
-    return (b._AFTER_TITLE if r.get("name") else "") + b._START
+_prefix = b.rule_prefix
 
 
 def merge_rules(rules: list[dict], keep: set[int] = frozenset()) -> list[tuple[list[int], dict]]:
@@ -67,7 +66,8 @@ def merge_rules(rules: list[dict], keep: set[int] = frozenset()) -> list[tuple[l
     """
     groups: dict[tuple, list[int]] = {}
     for i, r in enumerate(rules):
-        groups.setdefault((r["replacement"], bool(r.get("name")), bool(r.get("before_vowel"))), []).append(i)
+        groups.setdefault((r["replacement"], bool(r.get("name")), bool(r.get("no_elision")), bool(r.get("before_vowel"))),
+                          []).append(i)
     out = []
     for ix in groups.values():
         if len(ix) == 1 or ix[0] in keep or rules[ix[0]].get("before_vowel"):
@@ -88,8 +88,9 @@ def merge_rules(rules: list[dict], keep: set[int] = frozenset()) -> list[tuple[l
                 "replacement": first["replacement"],
                 "variants": [v for i in ix for v in rules[i].get("variants") or [rules[i]["variant"]]],
                 "count": sum(rules[i].get("count", 0) for i in ix)}
-        if first.get("name"):
-            rule["name"] = True
+        for flag in ("name", "no_elision"):
+            if first.get(flag):
+                rule[flag] = True
         out.append((ix, rule))
     out.sort(key=lambda g: g[0][0])
     return out

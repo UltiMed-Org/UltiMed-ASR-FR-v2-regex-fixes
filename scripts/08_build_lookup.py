@@ -22,11 +22,12 @@ instead of being approximated.
 
 Layout of the output (valid JSON, one rule per line so diffs stay readable)::
 
-    {"format": "ultimed-fix-rules-lookup", "version": 1, "source": ..., "source_sha256": ...,
+    {"format": "ultimed-fix-rules-lookup", "version": 3, "source": ..., "source_sha256": ...,
      "spec": {...},
      "rules": [
       {"to": "mirtazapine", "keys": ["myrtazapine", "mire taz apine"]},
       {"to": "Humira", "keys": ["mirat"], "not_after": true},
+      {"to": "la lèvre", "keys": ["alleve"], "no_elision": true},
       ...]}
 
 Usage::
@@ -216,10 +217,12 @@ def build_lookup(rules: list[dict]) -> tuple[dict, list[str]]:
         row = {"to": r["replacement"], "keys": keys}
         if r.get("name"):
             row["not_after"] = True
+        if r.get("no_elision"):
+            row["no_elision"] = True
         if r.get("before_vowel"):
             row["before_vowel"] = True
         out.append(row)
-    return {"format": "ultimed-fix-rules-lookup", "version": 2, "spec": spec, "rules": out}, bad
+    return {"format": "ultimed-fix-rules-lookup", "version": 3, "spec": spec, "rules": out}, bad
 
 
 def write_lookup(lookup: dict, path: Path) -> None:

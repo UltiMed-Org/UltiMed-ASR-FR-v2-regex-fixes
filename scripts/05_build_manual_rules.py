@@ -128,6 +128,7 @@ def build_manual_rules(lines) -> list[dict]:
             seen.add(pattern)
             if rule:
                 rules.append(rule)
+    b.guard_elision(rules)
     return [r for _, r in m.merge_rules(rules)]
 
 

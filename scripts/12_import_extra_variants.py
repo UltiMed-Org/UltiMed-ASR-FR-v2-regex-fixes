@@ -79,7 +79,7 @@ def singles(r: dict, counts: dict[str, int]) -> list[dict]:
     for v in r["variants"]:
         one = u.drop_unk_variants([r], bad=lambda x, v=v: x != v)[0][0]
         out.append({"variant": v, "pattern": one["pattern"], "replacement": r["replacement"],
-                    "count": counts.get(v, 1), **({"name": True} if r.get("name") else {})})
+                    "count": counts.get(v, 1), **{k: True for k in ("name", "no_elision") if r.get(k)}})
     return out
 
 

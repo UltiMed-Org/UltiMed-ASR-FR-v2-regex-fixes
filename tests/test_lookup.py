@@ -11,7 +11,7 @@ output of the regex rules (``rules/``, 02_build_fix_rules.py ``apply_rules``).
   ``rules/`` file (so a rule edit without a rebuild fails here).
 - ``test_edge_cases``: hand-written rules and texts aimed at each part of the patterns
   (elisions, apostrophe whitespace, hyphens, title guard, case and accent folding, the
-  first-alternative-wins order, chained rules, keys ending on an apostrophe).
+  first-alternative-wins order, chained rules, keys ending on an apostrophe, the elision guard).
 - ``test_fuzz``: random texts stitched from the real variants with random separators,
   apostrophes, case and accents, against all six rule files.
 - ``test_corpus``: by default a synthetic corpus, generated at test time (seeded, so the
@@ -99,9 +99,11 @@ def _edge_rules() -> list[dict]:
              ("aménorée", "aménorrhée"), ("d'hexaméthasone", "dexaméthasone"), ("prim peran", "Primpéran"),
              ("mirat", "Humira"), ("sko", "SKO"), ("lasilix", "Lasilix"), ("Lasilix", "furosémide"),
              ("ana", "ANA"), ("ana na", "ananas"), ("d'", "de"), ("jusqu' à", "jusqu'à"), ("œdème", "oedème"),
-             ("pã", "pa"), ("ad", "AD"), ("ad hoc", "ad-hoc")]
+             ("pã", "pa"), ("ad", "AD"), ("ad hoc", "ad-hoc"), ("allève", "la lèvre"), ("alibu", "l'ibuprofène"),
+             ("mirla", "la mirtazapine")]
     rules = [{"variant": v, "pattern": b.variant_pattern(v), "replacement": t} for v, t in pairs]
-    b.guard_names(rules, {"mirat"})
+    b.guard_names(rules, {"mirat", "mirla"})
+    b.guard_elision(rules)
     merge = load_script("03_merge_rules.py", "merge")
     # first alternative wins: "ana" listed before "ana na" in one merged rule
     merged = merge.merge_rules([{"variant": v, "pattern": b.variant_pattern(v), "replacement": "X"}
@@ -124,6 +126,8 @@ EDGE_TEXTS = [
     " ad hoc　", "Ad Hoc", "ÀD", "ana na",
     "trocarde aspiration", "Trocarde  Hôpital", "trocarde\toptique", "trocarde de", "trocarde", "trocarde ",
     "trocarde-arme", "trocarde Œil", "trocarde ÿ", "trocarde 5", "trocarde Ãx", "trocarde\u2028 e", "l'trocarde é",
+    "l'allève", "L’allève", "d' allève", "qu'allève", "jusqu'allève", "une allève", "allève", "'allève", "x'allève",
+    "aujourd'allève", "l'alibu", "sous alibu", "docteur Mirla", "l'mirla", "sous mirla",
 ]
 
 
@@ -425,6 +429,15 @@ def test_venlafaxine_2026_11_23() -> None:
     ])
 
 
+def test_no_doubled_article_2026_12_10() -> None:
+    """A replacement starting with an article never follows an elision (owner, 2026-12-10): ``allève`` ->
+    ``la lèvre`` once turned "l'allève" into "l'la lèvre"; the same rules still fire after a space."""
+    _check_committed("no doubled article 2026-12-10", [
+        ("l'asperlatine", "l'asperlatine"), ("une asperlatine", "une la scarlatine"),
+        ("d'audiurétiques", "d'audiurétiques"), ("L’audiurétiques", "L’audiurétiques"),
+    ])
+
+
 def test_devant_venlafaxine_2026_11_28() -> None:
     """The model glues "de ven" into "devant" (owner, 2026-11-28): every "devant la" form gives back
     "de venlafaxine", the "avant la" forms still lose no word, and "devant la porte" stays."""
@@ -475,4 +488,5 @@ if __name__ == "__main__":
     test_extra_names()
     test_diffu_k()
     test_user_rules_2026_11_23()
+    test_no_doubled_article_2026_12_10()
     test_concatenation()
