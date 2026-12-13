@@ -74,10 +74,16 @@ EXTRA_CASES = {
         ("a sots de lignes b", "a\n\nb"),
         ("a sauts de lignes. b", "a\n\nb"),
         ("a sous d'une ligne b", "a\n\nb"),
-        # "paragraphe suivant" is the same command
-        ("a paragraphe suivant b", "a\n\nb"),
+    ],
+    # "paragraphe suivant" ends the sentence and leaves a blank line (the app capitalizes the next line)
+    "fa70465d-0cc8": [
+        ("a paragraphe suivant b", "a.\n\nb"),
         ("a. Paragraphe suivant. b", "a.\n\nb"),
-        ("a, paragraphes suivants : b", "a,\n\nb"),
+        ("a, paragraphes suivants : b", "a.\n\nb"),
+        ("voir le paragraphe suivant", "voir le paragraphe suivant"),
+        ("dans les paragraphes suivants", "dans les paragraphes suivants"),
+        ("au paragraphe suivant", "au paragraphe suivant"),
+        ("le paragraphe suivante", "le paragraphe suivante"),
     ],
     "4fa12e22-330d": [
         ("Un mg le soir", "1 mg le soir"),
