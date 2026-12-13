@@ -74,6 +74,10 @@ EXTRA_CASES = {
         ("a sots de lignes b", "a\n\nb"),
         ("a sauts de lignes. b", "a\n\nb"),
         ("a sous d'une ligne b", "a\n\nb"),
+        # "paragraphe suivant" is the same command
+        ("a paragraphe suivant b", "a\n\nb"),
+        ("a. Paragraphe suivant. b", "a.\n\nb"),
+        ("a, paragraphes suivants : b", "a,\n\nb"),
     ],
     "4fa12e22-330d": [
         ("Un mg le soir", "1 mg le soir"),
